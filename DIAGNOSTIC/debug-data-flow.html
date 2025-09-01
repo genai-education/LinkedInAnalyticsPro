@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debug Data Flow - LinkedIn Analytics Pro</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            margin: 20px;
+            background: #f5f5f5;
+        }
+        .debug-section {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .debug-title {
+            color: #0A66C2;
+            border-bottom: 2px solid #0A66C2;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+        .status {
+            padding: 10px;
+            border-radius: 4px;
+            margin: 10px 0;
+        }
+        .status.success { background: #d4edda; color: #155724; }
+        .status.error { background: #f8d7da; color: #721c24; }
+        .status.warning { background: #fff3cd; color: #856404; }
+        pre {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 4px;
+            overflow-x: auto;
+            font-size: 12px;
+        }
+        button {
+            background: #0A66C2;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background: #004182;
+        }
+    </style>
+</head>
+<body>
+    <h1>LinkedIn Analytics Pro - Debug Data Flow</h1>
+    
+    <div class="debug-section">
+        <h2 class="debug-title">1. Dependencies Check</h2>
+        <div id="dependencies-status"></div>
+    </div>
+
+    <div class="debug-section">
+        <h2 class="debug-title">2. Demo Data Generation</h2>
+        <button onclick="testDemoData()">Generate Demo Data</button>
+        <div id="demo-data-status"></div>
+        <pre id="demo-data-output"></pre>
+    </div>
+
+    <div class="debug-section">
+        <h2 class="debug-title">3. Data Processing</h2>
+        <button onclick="testDataProcessing()">Test Data Processing</button>
+        <div id="processing-status"></div>
+        <pre id="processing-output"></pre>
+    </div>
+
+    <div class="debug-section">
+        <h2 class="debug-title">4. Metrics Calculation</h2>
+        <button onclick="testMetricsCalculation()">Test Metrics</button>
+        <div id="metrics-status"></div>
+        <pre id="metrics-output"></pre>
+    </div>
+
+    <div class="debug-section">
+        <h2 class="debug-title">5. Chart Rendering</h2>
+        <button onclick="testChartRendering()">Test Charts</button>
+        <div id="charts-status"></div>
+        <div id="test-chart" style="width: 400px; height: 200px; margin: 20px 0;"></div>
+    </div>
+
+    <!-- Load all dependencies -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.js"></script>
+    <script src="js/utils/constants.js"></script>
+    <script src="js/utils/helpers.js"></script>
+    <script src="js/utils/storage.js"></script>
+    <script src="js/data/csvParser.js"></script>
+    <script src="js/data/dataProcessor.js"></script>
+    <script src="js/data/demoData.js"></script>
+    <script src="js/analytics/metricsCalculator.js"></script>
+    <script src="js/analytics/chartRenderer.js"></script>
+
+    <script>
+        // Debug functions
+        function checkDependencies() {
+            const deps = {
+                'Chart.js': typeof Chart !== 'undefined',
+                'DOM Helpers': typeof DOM !== 'undefined',
+                'Storage': typeof Storage !== 'undefined',
+                'DemoData': typeof DemoData !== 'undefined',
+                'DataProcessor': typeof DataProcessor !== 'undefined',
+                'MetricsCalculator': typeof metricsCalculator !== 'undefined',
+                'ChartRenderer': typeof chartRenderer !== 'undefined'
+            };
+
+            let html = '';
+            let allGood = true;
+
+            Object.entries(deps).forEach(([name, available]) => {
+                const status = available ? 'success' : 'error';
+                const text = available ? 'Available' : 'Missing';
+                html += `<div class="status ${status}">${name}: ${text}</div>`;
+                if (!available) allGood = false;
+            });
+
+            document.getElementById('dependencies-status').innerHTML = html;
+            return allGood;
+        }
+
+        function testDemoData() {
+            try {
+                console.log('Testing demo data generation...');
+                const data = DemoData.generate();
+                
+                const summary = {
+                    connections: data.connections?.length || 0,
+                    posts: data.posts?.length || 0,
+                    reactions: data.reactions?.length || 0,
+                    messages: data.messages?.length || 0,
+                    profile: data.profile ? 'Generated' : 'Missing'
+                };
+
+                document.getElementById('demo-data-status').innerHTML = 
+                    '<div class="status success">Demo data generated successfully!</div>';
+                document.getElementById('demo-data-output').textContent = 
+                    JSON.stringify(summary, null, 2);
+                
+                window.testData = data;
+                return data;
+            } catch (error) {
+                document.getElementById('demo-data-status').innerHTML = 
+                    `<div class="status error">Error: ${error.message}</div>`;
+                console.error('Demo data error:', error);
+                return null;
+            }
+        }
+
+        function testDataProcessing() {
+            if (!window.testData) {
+                document.getElementById('processing-status').innerHTML = 
+                    '<div class="status warning">Please generate demo data first</div>';
+                return;
+            }
+
+            try {
+                console.log('Testing data processing...');
+                const processor = new DataProcessor();
+                const processed = processor.process(window.testData);
+                
+                const summary = {
+                    connectionsProcessed: processed.connections?.processed?.length || 0,
+                    postsProcessed: processed.posts?.processed?.length || 0,
+                    analyticsGenerated: !!processed.analytics,
+                    summaryGenerated: !!processed.summary
+                };
+
+                document.getElementById('processing-status').innerHTML = 
+                    '<div class="status success">Data processed successfully!</div>';
+                document.getElementById('processing-output').textContent = 
+                    JSON.stringify(summary, null, 2);
+                
+                window.processedData = processed;
+                return processed;
+            } catch (error) {
+                document.getElementById('processing-status').innerHTML = 
+                    `<div class="status error">Error: ${error.message}</div>`;
+                console.error('Processing error:', error);
+                return null;
+            }
+        }
+
+        function testMetricsCalculation() {
+            if (!window.processedData) {
+                document.getElementById('metrics-status').innerHTML = 
+                    '<div class="status warning">Please process data first</div>';
+                return;
+            }
+
+            try {
+                console.log('Testing metrics calculation...');
+                const metrics = metricsCalculator.calculateDashboardMetrics(window.processedData);
+                
+                document.getElementById('metrics-status').innerHTML = 
+                    '<div class="status success">Metrics calculated successfully!</div>';
+                document.getElementById('metrics-output').textContent = 
+                    JSON.stringify(metrics, null, 2);
+                
+                window.testMetrics = metrics;
+                return metrics;
+            } catch (error) {
+                document.getElementById('metrics-status').innerHTML = 
+                    `<div class="status error">Error: ${error.message}</div>`;
+                console.error('Metrics error:', error);
+                return null;
+            }
+        }
+
+        function testChartRendering() {
+            if (!window.testMetrics) {
+                document.getElementById('charts-status').innerHTML = 
+                    '<div class="status warning">Please calculate metrics first</div>';
+                return;
+            }
+
+            try {
+                console.log('Testing chart rendering...');
+                
+                // Create a simple test chart
+                const canvas = document.createElement('canvas');
+                canvas.id = 'test-chart-canvas';
+                canvas.width = 400;
+                canvas.height = 200;
+                
+                const container = document.getElementById('test-chart');
+                container.innerHTML = '';
+                container.appendChild(canvas);
+
+                // Test basic Chart.js functionality
+                const ctx = canvas.getContext('2d');
+                const chart = new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May'],
+                        datasets: [{
+                            label: 'Test Data',
+                            data: [12, 19, 3, 5, 2],
+                            borderColor: '#0A66C2',
+                            backgroundColor: 'rgba(10, 102, 194, 0.1)'
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false
+                    }
+                });
+
+                document.getElementById('charts-status').innerHTML = 
+                    '<div class="status success">Chart rendered successfully!</div>';
+                
+                return chart;
+            } catch (error) {
+                document.getElementById('charts-status').innerHTML = 
+                    `<div class="status error">Error: ${error.message}</div>`;
+                console.error('Chart error:', error);
+                return null;
+            }
+        }
+
+        // Run dependency check on load
+        window.addEventListener('load', () => {
+            checkDependencies();
+        });
+    </script>
+</body>
+</html>

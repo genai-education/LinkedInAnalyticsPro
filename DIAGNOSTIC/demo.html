@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LinkedIn Analytics Pro - Interactive Demo</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/dashboard.css">
+    <link rel="stylesheet" href="styles/components.css">
+    <link rel="stylesheet" href="styles/responsive.css">
+    <style>
+        /* Demo-specific styles */
+        .demo-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .demo-modal {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+
+        .demo-step {
+            margin-bottom: 1.5rem;
+        }
+
+        .demo-step h3 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .demo-step p {
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .demo-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+            margin-top: 2rem;
+        }
+
+        .demo-progress {
+            width: 100%;
+            height: 4px;
+            background: #e1e5e9;
+            border-radius: 2px;
+            margin-bottom: 2rem;
+            overflow: hidden;
+        }
+
+        .demo-progress-fill {
+            height: 100%;
+            background: var(--primary-color);
+            transition: width 0.3s ease;
+        }
+
+        .demo-highlight {
+            position: absolute;
+            border: 3px solid #ff6b35;
+            border-radius: 8px;
+            box-shadow: 0 0 20px rgba(255, 107, 53, 0.5);
+            pointer-events: none;
+            z-index: 9999;
+            transition: all 0.3s ease;
+        }
+
+        .demo-tooltip {
+            position: absolute;
+            background: #333;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-size: 0.875rem;
+            white-space: nowrap;
+            z-index: 10001;
+            pointer-events: none;
+        }
+
+        .demo-tooltip::after {
+            content: '';
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            border: 6px solid transparent;
+            border-top-color: #333;
+        }
+
+        .demo-skip {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #666;
+        }
+
+        .demo-skip:hover {
+            color: #333;
+        }
+
+        .feature-showcase {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .feature-card {
+            background: white;
+            border: 1px solid #e1e5e9;
+            border-radius: 8px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature-icon {
+            width: 48px;
+            height: 48px;
+            margin: 0 auto 1rem;
+            background: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .feature-icon svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        .welcome-screen {
+            text-align: center;
+            padding: 3rem 2rem;
+        }
+
+        .welcome-screen h1 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-size: 2.5rem;
+        }
+
+        .welcome-screen p {
+            font-size: 1.125rem;
+            color: #666;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .demo-data-preview {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1rem 0;
+            font-family: monospace;
+            font-size: 0.875rem;
+            overflow-x: auto;
+        }
+
+        .demo-metrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .demo-metric {
+            text-align: center;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+
+        .demo-metric-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .demo-metric-label {
+            font-size: 0.875rem;
+            color: #666;
+            margin-top: 0.25rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Demo Overlay -->
+    <div id="demo-overlay" class="demo-overlay">
+        <div class="demo-modal">
+            <button class="demo-skip" onclick="skipDemo()">&times;</button>
+            <div class="demo-progress">
+                <div class="demo-progress-fill" id="demo-progress"></div>
+            </div>
+            <div id="demo-content">
+                <!-- Demo steps will be inserted here -->
+            </div>
+            <div class="demo-buttons">
+                <button class="btn btn-secondary" id="demo-prev" onclick="previousStep()" style="display: none;">Previous</button>
+                <button class="btn btn-primary" id="demo-next" onclick="nextStep()">Get Started</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Demo Highlight -->
+    <div id="demo-highlight" class="demo-highlight" style="display: none;"></div>
+    <div id="demo-tooltip" class="demo-tooltip" style="display: none;"></div>
+
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="loading-screen">
+        <div class="loading-content">
+            <div class="logo">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M20.5,2H3.5C2.67,2 2,2.67 2,3.5V20.5C2,21.33 2.67,22 3.5,22H20.5C21.33,22 22,21.33 22,20.5V3.5C22,2.67 21.33,2 20.5,2M8,19H5V10H8V19M6.5,8.25C5.5,8.25 4.75,7.5 4.75,6.5C4.75,5.5 5.5,4.75 6.5,4.75C7.5,4.75 8.25,5.5 8.25,6.5C8.25,7.5 7.5,8.25 6.5,8.25M19,19H16V14.25C16,13.19 15.81,11.31 13.94,11.31C12.04,11.31 11.76,12.94 11.76,14.13V19H8.76V10H11.64V11.21H11.68C12.05,10.59 12.84,9.94 14.09,9.94C17.14,9.94 19,11.74 19,13.71V19Z"/>
+                </svg>
+                <span>LinkedIn Analytics Pro</span>
+            </div>
+            <div class="loading-spinner"></div>
+            <p>Loading your analytics dashboard...</p>
+        </div>
+    </div>
+
+    <!-- Main Application -->
+    <div id="app" class="app" style="display: none;">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M20.5,2H3.5C2.67,2 2,2.67 2,3.5V20.5C2,21.33 2.67,22 3.5,22H20.5C21.33,22 22,21.33 22,20.5V3.5C22,2.67 21.33,2 20.5,2M8,19H5V10H8V19M6.5,8.25C5.5,8.25 4.75,7.5 4.75,6.5C4.75,5.5 5.5,4.75 6.5,4.75C7.5,4.75 8.25,5.5 8.25,6.5C8.25,7.5 7.5,8.25 6.5,8.25M19,19H16V14.25C16,13.19 15.81,11.31 13.94,11.31C12.04,11.31 11.76,12.94 11.76,14.13V19H8.76V10H11.64V11.21H11.68C12.05,10.59 12.84,9.94 14.09,9.94C17.14,9.94 19,11.74 19,13.71V19Z"/>
+                    </svg>
+                    <span class="logo-text">LinkedIn Analytics Pro</span>
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-secondary" id="refresh-data">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M17.65,6.35C16.2,4.9 14.21,4 12,4A8,8 0 0,0 4,12A8,8 0 0,0 12,20C15.73,20 18.84,17.45 19.73,14H17.65C16.83,16.33 14.61,18 12,18A6,6 0 0,1 6,12A6,6 0 0,1 12,6C13.66,6 15.14,6.69 16.22,7.78L13,11H20V4L17.65,6.35Z"/>
+                        </svg>
+                        Refresh
+                    </button>
+                    <button class="btn btn-primary" id="export-data">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M14,2H6A2,2 0 0,0 4,4V20A2,2 0 0,0 6,22H18A2,2 0 0,0 20,20V8L14,2M18,20H6V4H13V9H18V20Z"/>
+                        </svg>
+                        Export
+                    </button>
+                    <button class="btn btn-secondary" id="settings-btn">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12,15.5A3.5,3.5 0 0,1 8.5,12A3.5,3.5 0 0,1 12,8.5A3.5,3.5 0 0,1 15.5,12A3.5,3.5 0 0,1 12,15.5M19.43,12.97C19.47,12.65 19.5,12.33 19.5,12C19.5,11.67 19.47,11.34 19.43,11L21.54,9.37C21.73,9.22 21.78,8.95 21.66,8.73L19.66,5.27C19.54,5.05 19.27,4.96 19.05,5.05L16.56,6.05C16.04,5.66 15.5,5.32 14.87,5.07L14.5,2.42C14.46,2.18 14.25,2 14,2H10C9.75,2 9.54,2.18 9.5,2.42L9.13,5.07C8.5,5.32 7.96,5.66 7.44,6.05L4.95,5.05C4.73,4.96 4.46,5.05 4.34,5.27L2.34,8.73C2.22,8.95 2.27,9.22 2.46,9.37L4.57,11C4.53,11.34 4.5,11.67 4.5,12C4.5,12.33 4.53,12.65 4.57,12.97L2.46,14.63C2.27,14.78 2.22,15.05 2.34,15.27L4.34,18.73C4.46,18.95 4.73,19.03 4.95,18.95L7.44,17.94C7.96,18.34 8.5,18.68 9.13,18.93L9.5,21.58C9.54,21.82 9.75,22 10,22H14C14.25,22 14.46,21.82 14.5,21.58L14.87,18.93C15.5,18.68 16.04,18.34 16.56,17.94L19.05,18.95C19.27,19.03 19.54,18.95 19.66,18.73L21.66,15.27C21.78,15.05 21.73,14.78 21.54,14.63L19.43,12.97Z"/>
+                        </svg>
+                        Settings
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="navigation">
+            <div class="nav-content">
+                <div class="nav-item active" data-tab="dashboard">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M13,3V9H21V3M13,21H21V11H13M3,21H11V15H3M3,13H11V3H3V13Z"/>
+                    </svg>
+                    <span>Dashboard</span>
+                </div>
+                <div class="nav-item" data-tab="audience">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M16 4C18.2 4 20 5.8 20 8S18.2 12 16 12 12 10.2 12 8 13.8 4 16 4M16 14C20.4 14 24 15.8 24 18V20H8V18C8 15.8 11.6 14 16 14M8.5 4C10.4 4 12 5.6 12 7.5S10.4 11 8.5 11 5 9.4 5 7.5 6.6 4 8.5 4M8.5 13C11.5 13 14 14.2 14 15.7V17H3V15.7C3 14.2 5.5 13 8.5 13Z"/>
+                    </svg>
+                    <span>Audience</span>
+                </div>
+                <div class="nav-item" data-tab="content">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M9 21c0 .5.4 1 1 1h4c.6 0 1-.5 1-1v-1H9v1zm3-19C8.1 2 5 5.1 5 9c0 2.4 1.2 4.5 3 5.7V17h8v-2.3c1.8-1.3 3-3.4 3-5.7 0-3.9-3.1-7-7-7z"/>
+                    </svg>
+                    <span>Content AI</span>
+                </div>
+                <div class="nav-item" data-tab="competitors">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M16,6L18.29,8.29L13.41,13.17L9.41,9.17L2,16.59L3.41,18L9.41,12L13.41,16L19.71,9.71L22,12V6H16Z"/>
+                    </svg>
+                    <span>Competitors</span>
+                </div>
+                <div class="nav-item" data-tab="reports">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M19,3H5C3.9,3 3,3.9 3,5V19C3,20.1 3.9,21 5,21H19C20.1,21 21,20.1 21,19V5C21,3.9 20.1,3 19,3M19,19H5V5H19V19Z"/>
+                    </svg>
+                    <span>Reports</span>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Dashboard Content -->
+            <div id="dashboard-content" class="tab-content">
+                <!-- Content will be dynamically generated -->
+            </div>
+
+            <!-- Audience Content -->
+            <div id="audience-content" class="tab-content" style="display: none;">
+                <!-- Content will be dynamically generated -->
+            </div>
+
+            <!-- Content AI -->
+            <div id="content-content" class="tab-content" style="display: none;">
+                <!-- Content will be dynamically generated -->
+            </div>
+
+            <!-- Competitors -->
+            <div id="competitors-content" class="tab-content" style="display: none;">
+                <!-- Content will be dynamically generated -->
+            </div>
+
+            <!-- Reports -->
+            <div id="reports-content" class="tab-content" style="display: none;">
+                <!-- Content will be dynamically generated -->
+            </div>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.min.js"></script>
+    <script src="js/utils/constants.js"></script>
+    <script src="js/utils/helpers.js"></script>
+    <script src="js/utils/storage.js"></script>
+    <script src="js/data/csvParser.js"></script>
+    <script src="js/data/dataProcessor.js"></script>
+    <script src="js/data/demoData.js"></script>
+    <script src="js/analytics/metricsCalculator.js"></script>
+    <script src="js/analytics/chartRenderer.js"></script>
+    <script src="js/components/dashboard.js"></script>
+    <script src="js/components/audience.js"></script>
+    <script src="js/components/contentAI.js"></script>
+    <script src="js/components/competitors.js"></script>
+    <script src="js/components/reports.js"></script>
+    <script src="js/app.js"></script>
+
+    <script>
+        // Demo-specific JavaScript
+        let currentStep = 0;
+        let demoData = null;
+        
+        const demoSteps = [
+            {
+                title: "Welcome to LinkedIn Analytics Pro!",
+                content: `
+                    <div class="welcome-screen">
+                        <h1>🚀 Welcome to LinkedIn Analytics Pro</h1>
+                        <p>Your AI-powered LinkedIn analytics platform that transforms your professional data into actionable insights.</p>
+                        
+                        <div class="feature-showcase">
+                            <div class="feature-card">
+                                <div class="feature-icon">
+                                    <svg viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M13,3V9H21V3M13,21H21V11H13M3,21H11V15H3M3,13H11V3H3V13Z"/>
+                                    </svg>
+                                </div>
+                                <h4>Analytics Dashboard</h4>
+                                <p>Real-time metrics and performance insights</p>
+                            </div>
+                            <div class="feature-card">
+                                <div class="feature-icon">
+                                    <svg viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M16 4C18.2 4 20 5.8 20 8S18.2 12 16 12 12 10.2 12 8 13.8 4 16 4M16 14C20.4 14 24 15.8 24 18V20H8V18C8 15.8 11.6 14 16 14"/>
+                                    </svg>
+                                </div>
+                                <h4>Audience Intelligence</h4>
+                                <p>Deep insights into your network and connections</p>
+                            </div>
+                            <div class="feature-card">
+                                <div class="feature-icon">
+                                    <svg viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M9 21c0 .5.4 1 1 1h4c.6 0 1-.5 1-1v-1H9v1zm3-19C8.1 2 5 5.1 5 9c0 2.4 1.2 4.5 3 5.7V17h8v-2.3c1.8-1.3 3-3.4 3-5.7 0-3.9-3.1-7-7-7z"/>
+                                    </svg>
+                                </div>
+                                <h4>AI-Powered Insights</h4>
+                                <p>Smart recommendations for content optimization</p>
+                            </div>
+                        </div>
+                        
+                        <p><strong>This interactive demo will show you:</strong></p>
+                        <ul style="text-align: left; display: inline-block;">
+                            <li>How to import your LinkedIn data</li>
+                            <li>Key analytics and metrics</li>
+                            <li>Audience intelligence features</li>
+                            <li>Report generation and export</li>
+                        </ul>
+                    </div>
+                `,
+                highlight: null,
+                tooltip: null
+            },
+            {
+                title: "Sample Data Overview",
+                content: `
+                    <h3>📊 Demo Data Preview</h3>
+                    <p>For this demonstration, we'll use realistic sample data that mirrors actual LinkedIn exports:</p>
+                    
+                    <div class="demo-metrics">
+                        <div class="demo-metric">
+                            <div class="demo-metric-value">120</div>
+                            <div class="demo-metric-label">Connections</div>
+                        </div>
+                        <div class="demo-metric">
+                            <div class="demo-metric-value">29</div>
+                            <div class="demo-metric-label">Posts</div>
+                        </div>
+                        <div class="demo-metric">
+                            <div class="demo-metric-value">113</div>
+                            <div class="demo-metric-label">Reactions</div>
+                        </div>
+                        <div class="demo-metric">
+                            <div class="demo-metric-value">68</div>
+                            <div class="demo-metric-label">Messages</div>
+                        </div>
+                    </div>
+                    
+                    <div class="demo-data-preview">
+                        <strong>Sample Connections Data:</strong><br>
+                        Sarah Johnson, Microsoft, Senior Software Engineer<br>
+                        Michael Chen, Google, Product Manager<br>
+                        Emily Rodriguez, Apple, UX Designer<br>
+                        David Kim, Amazon, Data Scientist<br>
+                        ...and 116 more diverse professionals
+                    </div>
+                    
+                    <p>This data spans multiple industries including Technology, Finance, Consulting, and more, with connection dates over the past 2+ years.</p>
+                `,
+                highlight: null,
+                tooltip: null
+            },
+            {
+                title: "Loading Your Data",
+                content: `
+                    <h3>📁 Data Import Process</h3>
+                    <p>In a real scenario, you would:</p>
+                    <ol>
+                        <li><strong>Export from LinkedIn:</strong> Go to LinkedIn Settings → Privacy → Get a copy of your data</li>
+                        <li><strong>Upload CSV files:</strong> Drag and drop your exported files</li>
+                        <li><strong>Automatic processing:</strong> Our system validates and processes your data</li>
+                        <li><strong>Instant analytics:</strong> Get immediate insights from your data</li>
+                    </ol>
+                    
+                    <p>For this demo, we'll load the sample data automatically. Watch as the application processes the data and generates your analytics dashboard!</p>
+                    
+                    <div style="background: #e3f2fd; padding: 1rem; border-radius: 8px; margin: 1rem 0;">
+                        <strong>🔒 Privacy First:</strong> All data processing happens locally in your browser. Your LinkedIn data never leaves your device.
+                    </div>
+                `,
+                highlight: null,
+                tooltip: null
+            },
+            {
+                title: "Dashboard Overview",
+                content: `
+                    <h3>📈 Analytics Dashboard</h3>
+                    <p>The dashboard provides a comprehensive overview of your LinkedIn performance:</p>
+                    
+                    <ul>
+                        <li><strong>Key Metrics Cards:</strong> Total connections, posts, engagement rates, and growth metrics</li>
+                        <li><strong>Trend Charts:</strong> Visual representation of your network growth and content performance over time</li>
+                        <li><strong>AI Recommendations:</strong> Smart suggestions to improve your LinkedIn presence</li>
+                        <li><strong>Top Content:</strong> Your best-performing posts and engagement patterns</li>
+                    </ul>
+                    
+                    <p>Each metric includes trend indicators showing whether you're improving or need attention in specific areas.</p>
+                `,
+                highlight: ".metrics-row",
+                tooltip: "These metric cards show your key LinkedIn performance indicators"
+            },
+            {
+                title: "Audience Intelligence",
+                content: `
+                    <h3>👥 Network Analysis</h3>
+                    <p>The Audience Intelligence section reveals insights about your professional network:</p>
+                    
+                    <ul>
+                        <li><strong>Industry Distribution:</strong> See which industries your connections represent</li>
+                        <li><strong>Company Analysis:</strong> Top companies in your network</li>
+                        <li><strong>Network Growth:</strong> How your connections have grown over time</li>
+                        <li><strong>Geographic Distribution:</strong> Where your connections are located</li>
+                    </ul>
+                    
+                    <p>This helps you understand your network diversity and identify opportunities for strategic connections.</p>
+                `,
+                highlight: ".nav-item[data-tab='audience']",
+                tooltip: "Click here to explore your audience insights"
+            },
+            {
+                title: "Content Performance",
+                content: `
+                    <h3>📝 Content Analytics</h3>
+                    <p>Analyze your LinkedIn content performance:</p>
+                    
+                    <ul>
+                        <li><strong>Engagement Metrics:</strong> Likes, comments, shares, and overall engagement rates</li>
+                        <li><strong>Content Types:</strong> Performance comparison between text, image, video, and article posts</li>
+                        <li><strong>Hashtag Analysis:</strong> Which hashtags drive the most engagement</li>
+                        <li><strong>Posting Patterns:</strong> Optimal times and frequency for your content</li>
+                    </ul>
+                    
+                    <p>Use these insights to optimize your content strategy and increase engagement.</p>
+                `,
+                highlight: ".chart-container",
+                tooltip: "Interactive charts show your content performance trends"
+            },
+            {
+                title: "AI-Powered Recommendations",
+                content: `
+                    <h3>🤖 Smart Insights</h3>
+                    <p>Our AI analyzes your data to provide personalized recommendations:</p>
+                    
+                    <ul>
+                        <li><strong>Content Optimization:</strong> Suggestions for improving post engagement</li>
+                        <li><strong>Network Growth:</strong> Strategies to expand your professional network</li>
+                        <li><strong>Posting Schedule:</strong> Optimal times to share content</li>
+                        <li><strong>Industry Trends:</strong> Relevant topics and hashtags in your field</li>
+                    </ul>
+                    
+                    <p>These recommendations are based on your historical performance and current LinkedIn trends.</p>
+                `,
+                highlight: ".recommendations-panel",
+                tooltip: "AI-generated recommendations appear here"
+            },
+            {
+                title: "Export & Reporting",
+                content: `
+                    <h3>📊 Professional Reports</h3>
+                    <p>Generate comprehensive reports for analysis or sharing:</p>
+                    
+                    <ul>
+                        <li><strong>Executive Summary:</strong> High-level overview of your LinkedIn performance</li>
+                        <li><strong>Detailed Analytics:</strong> In-depth metrics and trends</li>
+                        <li><strong>Network Analysis:</strong> Complete breakdown of your connections</li>
+                        <li><strong>Content Performance:</strong> Detailed post analytics</li>
+                    </ul>
+                    
+                    <p>All reports can be exported as CSV files for further analysis in Excel or other tools.</p>
+                `,
+                highlight: "#export-data",
+                tooltip: "Click here to export your analytics reports"
+            },
+            {
+                title: "Ready to Explore!",
+                content: `
+                    <h3>🎉 Demo Complete!</h3>
+                    <p>You're now ready to explore LinkedIn Analytics Pro with sample data loaded.</p>
+                    
+                    <div style="background: #f0f9ff; padding: 1.5rem; border-radius: 8px; margin: 1.5rem 0;">
+                        <h4>What you can do next:</h4>
+                        <ul>
+                            <li>Navigate through different sections using the top menu</li>
+                            <li>Interact with charts and metrics</li>
+                            <li>Generate and export reports</li>
+                            <li>Explore AI recommendations</li>
+                        </ul>
+                    </div>
+                    
+                    <div style="background: #fff3cd; padding: 1.5rem; border-radius: 8px; margin: 1.5rem 0;">
+                        <h4>🚀 Ready to use your own data?</h4>
+                        <p>Export your LinkedIn data and upload it to get personalized insights about your professional network and content performance!</p>
+                    </div>
+                `,
+                highlight: null,
+                tooltip: null
+            }
+        ];
+
+        function updateProgress() {
+            const progress = ((currentStep + 1) / demoSteps.length) * 100;
+            document.getElementById('demo-progress').style.width = progress + '%';
+        }
+
+        function showStep(stepIndex) {
+            const step = demoSteps[stepIndex];
+            const content = document.getElementById('demo-content');
+            const prevBtn = document.getElementById('demo-prev');
+            const nextBtn = document.getElementById('demo-next');
+
+            content.innerHTML = `
+                <div class="demo-step">
+                    <h3>${step.title}</h3>
+                    ${step.content}
+                </div>
+            `;
+
+            // Update buttons
+            prevBtn.style.display = stepIndex > 0 ? 'block' : 'none';
+            
+            if (stepIndex === demoSteps.length - 1) {
+                nextBtn.textContent = 'Start Exploring';
+                nextBtn.onclick = startExploring;
+            } else {
+                nextBtn.textContent = 'Next';
+                nextBtn.onclick = nextStep;
+            }
+
+            // Handle highlighting
+            if (step.highlight) {
+                setTimeout(() => highlightElement(step.highlight, step.tooltip), 500);
+            } else {
+                hideHighlight();
+            }
+
+            updateProgress();
+        }
+
+        function nextStep() {
+            if (currentStep === 2) {
+                // Load demo data before showing dashboard
+                loadDemoDataForDemo();
+            }
+            
+            if (currentStep < demoSteps.length - 1) {
+                currentStep++;
+                showStep(currentStep);
+            }
+        }
+
+        function previousStep() {
+            if (currentStep > 0) {
+                currentStep--;
+                showStep(currentStep);
+            }
+        }
+
+        function skipDemo() {
+            loadDemoDataForDemo();
+            startExploring();
+        }
+
+        function startExploring() {
+            document.getElementById('demo-overlay').style.display = 'none';
+            hideHighlight();
+        }
+
+        function highlightElement(selector, tooltipText) {
+            const element = document.querySelector(selector);
+            if (!element) return;
+
+            const highlight = document.getElementById('demo-highlight');
+            const tooltip = document.getElementById('demo-tooltip');
+            const rect = element.getBoundingClientRect();
+
+            highlight.style.display = 'block';
+            highlight.style.left = (rect.left - 5) + 'px';
+            highlight.style.top = (rect.top - 5) + 'px';
+            highlight.style.width = (rect.width + 10) + 'px';
+            highlight.style.height = (rect.height + 10) + 'px';
+
+            if (tooltipText) {
+                tooltip.style.display = 'block';
+                tooltip.textContent = tooltipText;
+                tooltip.style.left = (rect.left + rect.width / 2 - tooltip.offsetWidth / 2) + 'px';
+                tooltip.style.top = (rect.top - tooltip.offsetHeight - 10) + 'px';
+            }
+        }
+
+        function hideHighlight() {
+            document.getElementById('demo-highlight').style.display = 'none';
+            document.getElementById('demo-tooltip').style.display = 'none';
+        }
+
+        function loadDemoDataForDemo() {
+            if (!demoData) {
+                console.log('Loading demo data...');
+                demoData = window.DemoData.generate();
+                console.log('Demo data generated:', demoData);
+
+                // Hide loading screen and show app
+                setTimeout(() => {
+                    document.getElementById('loading-screen').style.display = 'none';
+                    document.getElementById('app').style.display = 'block';
+
+                    // Initialize the app with demo data
+                    if (window.app) {
+                        window.app.data = demoData;
+                        window.app.hasData = true;
+                        window.app.showDashboard();
+                    }
+                }, 1000);
+            }
+        }
+
+        // Initialize demo
+        document.addEventListener('DOMContentLoaded', () => {
+            showStep(0);
+
+            // Initialize global components
+            window.dashboard = new Dashboard();
+            window.competitors = new Competitors();
+            window.audience = new Audience();
+            window.contentAI = new ContentAI();
+            window.reports = new Reports();
+            window.dataProcessor = new DataProcessor();
+            window.metricsCalculator = new MetricsCalculator();
+
+            // Override the app initialization to work with demo
+            if (window.LinkedInAnalyticsPro) {
+                const originalInit = window.LinkedInAnalyticsPro.prototype.init;
+                window.LinkedInAnalyticsPro.prototype.init = function() {
+                    // Skip normal initialization for demo
+                    this.setupEventListeners();
+                    this.isInitialized = true;
+                };
+            }
+        });
+    </script>
+</body>
+</html>

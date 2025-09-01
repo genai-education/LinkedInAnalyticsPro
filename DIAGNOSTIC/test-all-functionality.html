@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete Functionality Test - LinkedIn Analytics Pro</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            margin: 20px;
+            background: #f5f5f5;
+        }
+        .test-section {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .test-title {
+            color: #0A66C2;
+            border-bottom: 2px solid #0A66C2;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+        .status {
+            padding: 10px;
+            border-radius: 4px;
+            margin: 10px 0;
+        }
+        .status.success { background: #d4edda; color: #155724; }
+        .status.error { background: #f8d7da; color: #721c24; }
+        .status.warning { background: #fff3cd; color: #856404; }
+        button {
+            background: #0A66C2;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background: #004182;
+        }
+        .test-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        .test-card {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 15px;
+        }
+        .test-card h3 {
+            margin-top: 0;
+            color: #0A66C2;
+        }
+        .test-result {
+            margin: 10px 0;
+            padding: 8px;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        .pass { background: #d4edda; color: #155724; }
+        .fail { background: #f8d7da; color: #721c24; }
+    </style>
+</head>
+<body>
+    <h1>LinkedIn Analytics Pro - Complete Functionality Test</h1>
+    
+    <div class="test-section">
+        <h2 class="test-title">System Status</h2>
+        <button onclick="runAllTests()">Run All Tests</button>
+        <div id="overall-status"></div>
+    </div>
+
+    <div class="test-grid">
+        <div class="test-card">
+            <h3>🎨 Color Scheme</h3>
+            <div id="color-test-results"></div>
+            <button onclick="testColorScheme()">Test Colors</button>
+        </div>
+
+        <div class="test-card">
+            <h3>📊 Dashboard</h3>
+            <div id="dashboard-test-results"></div>
+            <button onclick="testDashboard()">Test Dashboard</button>
+        </div>
+
+        <div class="test-card">
+            <h3>🏆 Competitors</h3>
+            <div id="competitors-test-results"></div>
+            <button onclick="testCompetitors()">Test Competitors</button>
+        </div>
+
+        <div class="test-card">
+            <h3>👥 Audience</h3>
+            <div id="audience-test-results"></div>
+            <button onclick="testAudience()">Test Audience</button>
+        </div>
+
+        <div class="test-card">
+            <h3>🤖 Content AI</h3>
+            <div id="contentai-test-results"></div>
+            <button onclick="testContentAI()">Test Content AI</button>
+        </div>
+
+        <div class="test-card">
+            <h3>📈 Reports</h3>
+            <div id="reports-test-results"></div>
+            <button onclick="testReports()">Test Reports</button>
+        </div>
+    </div>
+
+    <!-- Load all dependencies -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.js"></script>
+    <script src="js/utils/constants.js"></script>
+    <script src="js/utils/helpers.js"></script>
+    <script src="js/utils/storage.js"></script>
+    <script src="js/data/csvParser.js"></script>
+    <script src="js/data/dataProcessor.js"></script>
+    <script src="js/data/demoData.js"></script>
+    <script src="js/analytics/metricsCalculator.js"></script>
+    <script src="js/analytics/chartRenderer.js"></script>
+    <script src="js/ai/contentAnalyzer.js"></script>
+    <script src="js/ai/recommendationEngine.js"></script>
+    <script src="js/components/dashboard.js"></script>
+    <script src="js/components/competitors.js"></script>
+    <script src="js/components/audience.js"></script>
+    <script src="js/components/contentAI.js"></script>
+    <script src="js/components/reports.js"></script>
+
+    <script>
+        let testData = null;
+
+        function runAllTests() {
+            console.log('Running all functionality tests...');
+            
+            // Generate test data first
+            try {
+                testData = DemoData.generate();
+                document.getElementById('overall-status').innerHTML = 
+                    '<div class="status success">✓ Test data generated successfully</div>';
+            } catch (error) {
+                document.getElementById('overall-status').innerHTML = 
+                    '<div class="status error">✗ Failed to generate test data: ' + error.message + '</div>';
+                return;
+            }
+
+            // Run all individual tests
+            setTimeout(() => testColorScheme(), 100);
+            setTimeout(() => testDashboard(), 200);
+            setTimeout(() => testCompetitors(), 300);
+            setTimeout(() => testAudience(), 400);
+            setTimeout(() => testContentAI(), 500);
+            setTimeout(() => testReports(), 600);
+        }
+
+        function testColorScheme() {
+            const results = [];
+            
+            // Test CSS variables
+            const root = getComputedStyle(document.documentElement);
+            const linkedinBlue = root.getPropertyValue('--linkedin-blue').trim();
+            
+            if (linkedinBlue === '#0A66C2' || linkedinBlue === 'rgb(10, 102, 194)') {
+                results.push('<div class="test-result pass">✓ LinkedIn brand color applied</div>');
+            } else {
+                results.push('<div class="test-result fail">✗ LinkedIn brand color not found</div>');
+            }
+
+            // Test tab-specific colors
+            const competitorsColor = root.getPropertyValue('--competitors-primary').trim();
+            if (competitorsColor) {
+                results.push('<div class="test-result pass">✓ Tab-specific colors defined</div>');
+            } else {
+                results.push('<div class="test-result fail">✗ Tab-specific colors missing</div>');
+            }
+
+            document.getElementById('color-test-results').innerHTML = results.join('');
+        }
+
+        function testDashboard() {
+            const results = [];
+            
+            try {
+                if (typeof dashboard !== 'undefined') {
+                    results.push('<div class="test-result pass">✓ Dashboard component loaded</div>');
+                    
+                    if (testData) {
+                        // Test data processing
+                        const processedData = dataProcessor.process(testData);
+                        const metrics = metricsCalculator.calculateDashboardMetrics(processedData);
+                        
+                        if (metrics && metrics.overview) {
+                            results.push('<div class="test-result pass">✓ Metrics calculation working</div>');
+                        } else {
+                            results.push('<div class="test-result fail">✗ Metrics calculation failed</div>');
+                        }
+                    }
+                } else {
+                    results.push('<div class="test-result fail">✗ Dashboard component not loaded</div>');
+                }
+            } catch (error) {
+                results.push('<div class="test-result fail">✗ Dashboard test error: ' + error.message + '</div>');
+            }
+
+            document.getElementById('dashboard-test-results').innerHTML = results.join('');
+        }
+
+        function testCompetitors() {
+            const results = [];
+
+            try {
+                if (typeof competitors !== 'undefined') {
+                    results.push('<div class="test-result pass">✓ Competitors component loaded</div>');
+
+                    // Test add competitor functionality
+                    if (typeof competitors.showAddCompetitorModal === 'function') {
+                        results.push('<div class="test-result pass">✓ Add competitor modal available</div>');
+                    } else {
+                        results.push('<div class="test-result fail">✗ Add competitor modal missing</div>');
+                    }
+
+                    // Test metric controls
+                    if (typeof competitors.changeMetric === 'function') {
+                        results.push('<div class="test-result pass">✓ Metric controls functional</div>');
+                    } else {
+                        results.push('<div class="test-result fail">✗ Metric controls missing</div>');
+                    }
+
+                    // Test time range controls
+                    if (typeof competitors.changeTimeRange === 'function') {
+                        results.push('<div class="test-result pass">✓ Time range controls functional</div>');
+                    } else {
+                        results.push('<div class="test-result fail">✗ Time range controls missing</div>');
+                    }
+                } else {
+                    results.push('<div class="test-result fail">✗ Competitors component not loaded</div>');
+                }
+            } catch (error) {
+                results.push('<div class="test-result fail">✗ Competitors test error: ' + error.message + '</div>');
+            }
+
+            document.getElementById('competitors-test-results').innerHTML = results.join('');
+        }
+
+        function testAudience() {
+            const results = [];
+            
+            try {
+                if (typeof audience !== 'undefined') {
+                    results.push('<div class="test-result pass">✓ Audience component loaded</div>');
+                    
+                    // Test filter functionality
+                    if (typeof audience.filterByTime === 'function' && typeof audience.filterByIndustry === 'function') {
+                        results.push('<div class="test-result pass">✓ Filter functions available</div>');
+                    } else {
+                        results.push('<div class="test-result fail">✗ Filter functions missing</div>');
+                    }
+                } else {
+                    results.push('<div class="test-result fail">✗ Audience component not loaded</div>');
+                }
+            } catch (error) {
+                results.push('<div class="test-result fail">✗ Audience test error: ' + error.message + '</div>');
+            }
+
+            document.getElementById('audience-test-results').innerHTML = results.join('');
+        }
+
+        function testContentAI() {
+            const results = [];
+
+            try {
+                if (typeof contentAI !== 'undefined') {
+                    results.push('<div class="test-result pass">✓ Content AI component loaded</div>');
+
+                    // Test AI recommendations
+                    if (typeof contentAI.generateAIRecommendations === 'function') {
+                        results.push('<div class="test-result pass">✓ AI recommendations available</div>');
+                    } else {
+                        results.push('<div class="test-result fail">✗ AI recommendations missing</div>');
+                    }
+
+                    // Test metric view controls
+                    if (typeof contentAI.changeMetricView === 'function') {
+                        results.push('<div class="test-result pass">✓ Metric view controls functional</div>');
+                    } else {
+                        results.push('<div class="test-result fail">✗ Metric view controls missing</div>');
+                    }
+
+                    // Test time view controls
+                    if (typeof contentAI.changeTimeView === 'function') {
+                        results.push('<div class="test-result pass">✓ Time view controls functional</div>');
+                    } else {
+                        results.push('<div class="test-result fail">✗ Time view controls missing</div>');
+                    }
+                } else {
+                    results.push('<div class="test-result fail">✗ Content AI component not loaded</div>');
+                }
+            } catch (error) {
+                results.push('<div class="test-result fail">✗ Content AI test error: ' + error.message + '</div>');
+            }
+
+            document.getElementById('contentai-test-results').innerHTML = results.join('');
+        }
+
+        function testReports() {
+            const results = [];
+            
+            try {
+                if (typeof reports !== 'undefined') {
+                    results.push('<div class="test-result pass">✓ Reports component loaded</div>');
+                    
+                    // Test report generation
+                    if (typeof reports.generateReport === 'function') {
+                        results.push('<div class="test-result pass">✓ Report generation available</div>');
+                    } else {
+                        results.push('<div class="test-result fail">✗ Report generation missing</div>');
+                    }
+
+                    // Test export functionality
+                    if (typeof reports.exportReport === 'function') {
+                        results.push('<div class="test-result pass">✓ Export functionality available</div>');
+                    } else {
+                        results.push('<div class="test-result fail">✗ Export functionality missing</div>');
+                    }
+                } else {
+                    results.push('<div class="test-result fail">✗ Reports component not loaded</div>');
+                }
+            } catch (error) {
+                results.push('<div class="test-result fail">✗ Reports test error: ' + error.message + '</div>');
+            }
+
+            document.getElementById('reports-test-results').innerHTML = results.join('');
+        }
+
+        // Auto-run tests on load
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                runAllTests();
+            }, 2000);
+        });
+    </script>
+</body>
+</html>

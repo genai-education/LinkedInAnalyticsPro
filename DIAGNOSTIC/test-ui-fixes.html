@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LinkedIn Analytics Pro - UI Test</title>
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/dashboard.css">
+    <link rel="stylesheet" href="styles/components.css">
+    <link rel="stylesheet" href="styles/responsive.css">
+    
+    <style>
+        .test-section {
+            margin: 20px 0;
+            padding: 20px;
+            border: 1px solid var(--gray-200);
+            border-radius: var(--radius-lg);
+            background: var(--white);
+        }
+        .test-title {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-size: var(--font-size-lg);
+            font-weight: var(--font-weight-semibold);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Test -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                </svg>
+                <span class="logo-text">LinkedIn Analytics Pro</span>
+            </div>
+            
+            <div class="header-actions">
+                <button class="btn btn-secondary">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/>
+                    </svg>
+                    Refresh
+                </button>
+                <button class="btn btn-primary">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M14,2H6A2,2 0 0,0 4,4V20A2,2 0 0,0 6,22H18A2,2 0 0,0 20,20V8L14,2M18,20H6V4H13V9H18V20Z"/>
+                    </svg>
+                    Export
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation Test -->
+    <nav class="navigation">
+        <div class="nav-content">
+            <button class="nav-item active">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M13,3V9H21V3M13,21H21V11H13M3,21H11V15H3M3,13H11V3H3V13Z"/>
+                </svg>
+                Dashboard
+            </button>
+            <button class="nav-item">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M16,6L18.29,8.29L13.41,13.17L9.41,9.17L2,16.59L3.41,18L9.41,12L13.41,16L19.71,9.71L22,12V6H16Z"/>
+                </svg>
+                Competitors
+            </button>
+            <button class="nav-item">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M16 4C18.2 4 20 5.8 20 8S18.2 12 16 12 12 10.2 12 8 13.8 4 16 4M16 14C20.4 14 24 15.8 24 18V20H8V18C8 15.8 11.6 14 16 14M8.5 4C10.4 4 12 5.6 12 7.5S10.4 11 8.5 11 5 9.4 5 7.5 6.6 4 8.5 4M8.5 13C11.5 13 14 14.2 14 15.7V17H3V15.7C3 14.2 5.5 13 8.5 13Z"/>
+                </svg>
+                Audience
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content Test -->
+    <main class="main-content">
+        <div class="test-section">
+            <h2 class="test-title">Icon Size Test</h2>
+            <p>Testing various icon sizes to ensure they display correctly:</p>
+            <div style="display: flex; gap: 20px; align-items: center; flex-wrap: wrap;">
+                <div>Logo Icon (32px): 
+                    <svg class="logo-icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2Z"/>
+                    </svg>
+                </div>
+                <div>Nav Icon (18px): 
+                    <svg style="width: 18px; height: 18px;" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2Z"/>
+                    </svg>
+                </div>
+                <div>Button Icon (16px): 
+                    <svg style="width: 16px; height: 16px;" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2Z"/>
+                    </svg>
+                </div>
+                <div>Default SVG (should be 1em): 
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2Z"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h2 class="test-title">Button Test</h2>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                <button class="btn btn-primary">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2Z"/>
+                    </svg>
+                    Primary Button
+                </button>
+                <button class="btn btn-secondary">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2Z"/>
+                    </svg>
+                    Secondary Button
+                </button>
+                <button class="btn btn-outline">Outline Button</button>
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h2 class="test-title">Metric Cards Test</h2>
+            <div class="metrics-row">
+                <div class="metric-card">
+                    <div class="metric-header">
+                        <div class="metric-title">Total Connections</div>
+                        <div class="metric-icon">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M16 4C18.2 4 20 5.8 20 8S18.2 12 16 12 12 10.2 12 8 13.8 4 16 4M16 14C20.4 14 24 15.8 24 18V20H8V18C8 15.8 11.6 14 16 14"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="metric-value">1,234</div>
+                    <div class="metric-change positive">+12.5%</div>
+                    <div class="metric-description">vs last month</div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-header">
+                        <div class="metric-title">Post Engagement</div>
+                        <div class="metric-icon">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12,21.35L10.55,20.03C5.4,15.36 2,12.27 2,8.5 2,5.41 4.42,3 7.5,3C9.24,3 10.91,3.81 12,5.08C13.09,3.81 14.76,3 16.5,3C19.58,3 22,5.41 22,8.5C22,12.27 18.6,15.36 13.45,20.03L12,21.35Z"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="metric-value">8.7%</div>
+                    <div class="metric-change negative">-2.1%</div>
+                    <div class="metric-description">vs last month</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h2 class="test-title">Chart Container Test</h2>
+            <div class="chart-container">
+                <div class="chart-header">
+                    <h3 class="chart-title">Sample Chart</h3>
+                    <div class="chart-controls">
+                        <button class="chart-control active">7D</button>
+                        <button class="chart-control">30D</button>
+                        <button class="chart-control">90D</button>
+                    </div>
+                </div>
+                <div class="chart-canvas">
+                    <div style="display: flex; align-items: center; justify-content: center; height: 100%; background: var(--gray-50); border-radius: var(--radius-md); color: var(--gray-500);">
+                        Chart would render here
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h2 class="test-title">Error State Test</h2>
+            <div class="error-state">
+                <h3>Error Loading Dashboard</h3>
+                <p>There was an error processing your data: chartRenderer is not defined</p>
+                <p>Please check the console for more details.</p>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

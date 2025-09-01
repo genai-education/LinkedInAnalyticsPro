@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Error Test - LinkedIn Analytics Pro</title>
+    <link rel="stylesheet" href="styles/main.css?v=1.2">
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: #f8f9fa;
+        }
+        
+        .test-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        
+        .test-section {
+            margin-bottom: 30px;
+            padding: 20px;
+            border: 1px solid #e1e5e9;
+            border-radius: 8px;
+        }
+        
+        .test-result {
+            margin: 10px 0;
+            padding: 10px;
+            border-radius: 6px;
+            font-family: monospace;
+            font-size: 12px;
+        }
+        
+        .pass { background: #d1fae5; color: #065f46; }
+        .fail { background: #fee2e2; color: #991b1b; }
+        .info { background: #dbeafe; color: #1e40af; }
+        
+        .error-log {
+            background: #1f2937;
+            color: #f9fafb;
+            padding: 15px;
+            border-radius: 6px;
+            font-family: monospace;
+            font-size: 11px;
+            max-height: 200px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+        }
+        
+        .test-button {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        
+        .test-button:hover {
+            background: var(--primary-dark);
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>JavaScript Error Diagnostic Test</h1>
+        <p>Testing all component methods that were previously causing errors</p>
+        
+        <div class="test-section">
+            <h2>1. Console Error Monitor</h2>
+            <p>Monitoring JavaScript console for errors...</p>
+            <div id="error-log" class="error-log">Initializing error monitoring...</div>
+        </div>
+        
+        <div class="test-section">
+            <h2>2. Component Method Tests</h2>
+            <p>Testing individual component methods that were missing:</p>
+            <div id="method-test-results"></div>
+            <div class="test-controls">
+                <button class="test-button" onclick="testDashboardMethods()">Test Dashboard</button>
+                <button class="test-button" onclick="testCompetitorsMethods()">Test Competitors</button>
+                <button class="test-button" onclick="testAudienceMethods()">Test Audience</button>
+                <button class="test-button" onclick="testContentAIMethods()">Test Content AI</button>
+                <button class="test-button" onclick="testReportsMethods()">Test Reports</button>
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <h2>3. Full Application Test</h2>
+            <p>Testing complete application flow with demo data:</p>
+            <div id="app-test-results"></div>
+            <div class="test-controls">
+                <button class="test-button" onclick="testFullApplication()">Run Full Test</button>
+                <button class="test-button" onclick="loadDemoData()">Load Demo Data</button>
+                <button class="test-button" onclick="testTabSwitching()">Test Tab Switching</button>
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <h2>4. Error Summary</h2>
+            <div id="error-summary"></div>
+        </div>
+    </div>
+
+    <!-- Load all JavaScript files -->
+    <script src="js/utils/dom.js"></script>
+    <script src="js/utils/dataProcessor.js"></script>
+    <script src="js/utils/demoData.js"></script>
+    <script src="js/components/dashboard.js"></script>
+    <script src="js/components/competitors.js"></script>
+    <script src="js/components/audience.js"></script>
+    <script src="js/components/contentAI.js"></script>
+    <script src="js/components/reports.js"></script>
+    <script src="js/app.js"></script>
+
+    <script>
+        // Error monitoring
+        let errorLog = [];
+        const originalConsoleError = console.error;
+        const originalConsoleWarn = console.warn;
+        
+        console.error = function(...args) {
+            errorLog.push({
+                type: 'error',
+                message: args.join(' '),
+                timestamp: new Date().toLocaleTimeString()
+            });
+            updateErrorLog();
+            originalConsoleError.apply(console, args);
+        };
+        
+        console.warn = function(...args) {
+            errorLog.push({
+                type: 'warning',
+                message: args.join(' '),
+                timestamp: new Date().toLocaleTimeString()
+            });
+            updateErrorLog();
+            originalConsoleWarn.apply(console, args);
+        };
+        
+        window.addEventListener('error', function(e) {
+            errorLog.push({
+                type: 'error',
+                message: `${e.message} at ${e.filename}:${e.lineno}:${e.colno}`,
+                timestamp: new Date().toLocaleTimeString()
+            });
+            updateErrorLog();
+        });
+        
+        function updateErrorLog() {
+            const logElement = document.getElementById('error-log');
+            if (errorLog.length === 0) {
+                logElement.textContent = 'No errors detected ✅';
+            } else {
+                logElement.textContent = errorLog.map(log => 
+                    `[${log.timestamp}] ${log.type.toUpperCase()}: ${log.message}`
+                ).join('\n');
+            }
+        }
+        
+        function addTestResult(containerId, message, type = 'info') {
+            const container = document.getElementById(containerId);
+            const result = document.createElement('div');
+            result.className = `test-result ${type}`;
+            result.textContent = message;
+            container.appendChild(result);
+        }
+        
+        function testDashboardMethods() {
+            addTestResult('method-test-results', 'Testing Dashboard methods...', 'info');
+            
+            try {
+                // Test if methods exist
+                if (typeof dashboard.createNetworkInsightsPanel === 'function') {
+                    addTestResult('method-test-results', '✅ createNetworkInsightsPanel exists', 'pass');
+                } else {
+                    addTestResult('method-test-results', '❌ createNetworkInsightsPanel missing', 'fail');
+                }
+                
+                if (typeof dashboard.createEngagementInsightsPanel === 'function') {
+                    addTestResult('method-test-results', '✅ createEngagementInsightsPanel exists', 'pass');
+                } else {
+                    addTestResult('method-test-results', '❌ createEngagementInsightsPanel missing', 'fail');
+                }
+                
+                // Test method execution
+                const networkPanel = dashboard.createNetworkInsightsPanel();
+                if (networkPanel && networkPanel.nodeType === 1) {
+                    addTestResult('method-test-results', '✅ createNetworkInsightsPanel returns DOM element', 'pass');
+                } else {
+                    addTestResult('method-test-results', '❌ createNetworkInsightsPanel failed to return DOM element', 'fail');
+                }
+                
+            } catch (error) {
+                addTestResult('method-test-results', `❌ Dashboard test error: ${error.message}`, 'fail');
+            }
+        }
+        
+        function testCompetitorsMethods() {
+            addTestResult('method-test-results', 'Testing Competitors methods...', 'info');
+            
+            try {
+                if (typeof competitors.renderAnalyticsCharts === 'function') {
+                    addTestResult('method-test-results', '✅ renderAnalyticsCharts exists', 'pass');
+                } else {
+                    addTestResult('method-test-results', '❌ renderAnalyticsCharts missing', 'fail');
+                }
+                
+                if (typeof competitors.animateStats === 'function') {
+                    addTestResult('method-test-results', '✅ animateStats exists', 'pass');
+                } else {
+                    addTestResult('method-test-results', '❌ animateStats missing', 'fail');
+                }
+                
+            } catch (error) {
+                addTestResult('method-test-results', `❌ Competitors test error: ${error.message}`, 'fail');
+            }
+        }
+        
+        function testAudienceMethods() {
+            addTestResult('method-test-results', 'Testing Audience methods...', 'info');
+            
+            try {
+                if (typeof audience.renderEngagementAnalytics === 'function') {
+                    addTestResult('method-test-results', '✅ renderEngagementAnalytics exists', 'pass');
+                } else {
+                    addTestResult('method-test-results', '❌ renderEngagementAnalytics missing', 'fail');
+                }
+                
+            } catch (error) {
+                addTestResult('method-test-results', `❌ Audience test error: ${error.message}`, 'fail');
+            }
+        }
+        
+        function testContentAIMethods() {
+            addTestResult('method-test-results', 'Testing Content AI methods...', 'info');
+            
+            try {
+                if (typeof contentAI.renderContentOptimization === 'function') {
+                    addTestResult('method-test-results', '✅ renderContentOptimization exists', 'pass');
+                } else {
+                    addTestResult('method-test-results', '❌ renderContentOptimization missing', 'fail');
+                }
+                
+            } catch (error) {
+                addTestResult('method-test-results', `❌ Content AI test error: ${error.message}`, 'fail');
+            }
+        }
+        
+        function testReportsMethods() {
+            addTestResult('method-test-results', 'Testing Reports methods...', 'info');
+            
+            try {
+                if (typeof reports.renderRecentReports === 'function') {
+                    addTestResult('method-test-results', '✅ renderRecentReports exists', 'pass');
+                } else {
+                    addTestResult('method-test-results', '❌ renderRecentReports missing', 'fail');
+                }
+                
+            } catch (error) {
+                addTestResult('method-test-results', `❌ Reports test error: ${error.message}`, 'fail');
+            }
+        }
+        
+        function testFullApplication() {
+            addTestResult('app-test-results', 'Testing full application...', 'info');
+            
+            try {
+                // Test if main app exists
+                if (typeof LinkedInAnalyticsPro !== 'undefined') {
+                    addTestResult('app-test-results', '✅ LinkedInAnalyticsPro class exists', 'pass');
+                } else {
+                    addTestResult('app-test-results', '❌ LinkedInAnalyticsPro class missing', 'fail');
+                    return;
+                }
+                
+                // Test demo data loading
+                if (typeof demoData !== 'undefined') {
+                    addTestResult('app-test-results', '✅ Demo data available', 'pass');
+                } else {
+                    addTestResult('app-test-results', '❌ Demo data missing', 'fail');
+                }
+                
+            } catch (error) {
+                addTestResult('app-test-results', `❌ Full app test error: ${error.message}`, 'fail');
+            }
+        }
+        
+        function loadDemoData() {
+            addTestResult('app-test-results', 'Loading demo data...', 'info');
+            
+            try {
+                if (typeof app !== 'undefined' && typeof app.loadDemoData === 'function') {
+                    app.loadDemoData();
+                    addTestResult('app-test-results', '✅ Demo data loaded successfully', 'pass');
+                } else {
+                    addTestResult('app-test-results', '❌ App or loadDemoData method not available', 'fail');
+                }
+            } catch (error) {
+                addTestResult('app-test-results', `❌ Demo data loading error: ${error.message}`, 'fail');
+            }
+        }
+        
+        function testTabSwitching() {
+            addTestResult('app-test-results', 'Testing tab switching...', 'info');
+            
+            const tabs = ['dashboard', 'competitors', 'audience', 'content', 'reports'];
+            
+            tabs.forEach(tab => {
+                try {
+                    if (typeof app !== 'undefined' && typeof app.switchTab === 'function') {
+                        app.switchTab(tab);
+                        addTestResult('app-test-results', `✅ Switched to ${tab} tab`, 'pass');
+                    } else {
+                        addTestResult('app-test-results', `❌ Cannot switch to ${tab} tab`, 'fail');
+                    }
+                } catch (error) {
+                    addTestResult('app-test-results', `❌ Error switching to ${tab}: ${error.message}`, 'fail');
+                }
+            });
+        }
+        
+        function updateErrorSummary() {
+            const summary = document.getElementById('error-summary');
+            const errorCount = errorLog.filter(log => log.type === 'error').length;
+            const warningCount = errorLog.filter(log => log.type === 'warning').length;
+            
+            if (errorCount === 0 && warningCount === 0) {
+                summary.innerHTML = '<div class="test-result pass">✅ No JavaScript errors detected! All fixes successful.</div>';
+            } else {
+                summary.innerHTML = `
+                    <div class="test-result fail">❌ Found ${errorCount} errors and ${warningCount} warnings</div>
+                    <div class="test-result info">Check the error log above for details</div>
+                `;
+            }
+        }
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            updateErrorLog();
+            
+            // Update error summary every 2 seconds
+            setInterval(updateErrorSummary, 2000);
+            
+            // Run initial tests
+            setTimeout(() => {
+                addTestResult('method-test-results', 'Running initial component tests...', 'info');
+                testDashboardMethods();
+                testCompetitorsMethods();
+                testAudienceMethods();
+                testContentAIMethods();
+                testReportsMethods();
+            }, 1000);
+        });
+    </script>
+</body>
+</html>

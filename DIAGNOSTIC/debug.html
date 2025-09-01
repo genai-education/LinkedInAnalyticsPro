@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LinkedIn Analytics Pro - Debug</title>
+    
+    <!-- External Dependencies -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.min.js"></script>
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/dashboard.css">
+    <link rel="stylesheet" href="styles/components.css">
+    <link rel="stylesheet" href="styles/responsive.css">
+    
+    <style>
+        body {
+            padding: 2rem;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+        
+        .debug-section {
+            margin-bottom: 2rem;
+            padding: 1rem;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+        
+        .debug-section h3 {
+            margin-top: 0;
+            color: #0077B5;
+        }
+        
+        .debug-log {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 0.875rem;
+            max-height: 200px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+        }
+        
+        .test-button {
+            background: #0077B5;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-right: 0.5rem;
+        }
+        
+        .test-button:hover {
+            background: #005885;
+        }
+        
+        .status {
+            padding: 0.5rem;
+            border-radius: 4px;
+            margin: 0.5rem 0;
+        }
+        
+        .status.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .status.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .status.info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+    </style>
+</head>
+<body>
+    <h1>LinkedIn Analytics Pro - Debug Mode</h1>
+    <p>This page helps debug the data processing and rendering pipeline.</p>
+    
+    <div class="debug-section">
+        <h3>1. Component Loading Test</h3>
+        <button class="test-button" onclick="testComponentLoading()">Test Component Loading</button>
+        <div id="component-status"></div>
+    </div>
+    
+    <div class="debug-section">
+        <h3>2. Demo Data Generation Test</h3>
+        <button class="test-button" onclick="testDemoData()">Generate Demo Data</button>
+        <div id="demo-data-status"></div>
+        <div id="demo-data-log" class="debug-log" style="display: none;"></div>
+    </div>
+    
+    <div class="debug-section">
+        <h3>3. Data Processing Test</h3>
+        <button class="test-button" onclick="testDataProcessing()">Test Data Processing</button>
+        <div id="processing-status"></div>
+        <div id="processing-log" class="debug-log" style="display: none;"></div>
+    </div>
+    
+    <div class="debug-section">
+        <h3>4. Dashboard Rendering Test</h3>
+        <button class="test-button" onclick="testDashboardRendering()">Test Dashboard Rendering</button>
+        <div id="dashboard-status"></div>
+        <div id="dashboard-content" class="tab-content" style="border: 1px solid #ddd; min-height: 200px; margin-top: 1rem;"></div>
+    </div>
+    
+    <div class="debug-section">
+        <h3>5. Full Pipeline Test</h3>
+        <button class="test-button" onclick="testFullPipeline()">Test Full Pipeline</button>
+        <div id="pipeline-status"></div>
+        <div id="pipeline-log" class="debug-log" style="display: none;"></div>
+    </div>
+
+    <!-- JavaScript Modules -->
+    <script src="js/utils/constants.js"></script>
+    <script src="js/utils/helpers.js"></script>
+    <script src="js/utils/storage.js"></script>
+    <script src="js/data/csvParser.js"></script>
+    <script src="js/data/dataProcessor.js"></script>
+    <script src="js/data/demoData.js"></script>
+    <script src="js/analytics/metricsCalculator.js"></script>
+    <script src="js/analytics/chartRenderer.js"></script>
+    <script src="js/components/dashboard.js"></script>
+    <script src="js/components/audience.js"></script>
+    <script src="js/components/contentAI.js"></script>
+    <script src="js/components/competitors.js"></script>
+    <script src="js/components/reports.js"></script>
+
+    <script>
+        let testData = null;
+        
+        function log(elementId, message, type = 'info') {
+            const element = document.getElementById(elementId);
+            if (element) {
+                element.innerHTML += `<div class="status ${type}">${message}</div>`;
+            }
+            console.log(`[${type.toUpperCase()}] ${message}`);
+        }
+        
+        function clearLog(elementId) {
+            const element = document.getElementById(elementId);
+            if (element) {
+                element.innerHTML = '';
+            }
+        }
+        
+        function testComponentLoading() {
+            clearLog('component-status');
+            
+            const components = [
+                { name: 'DOM', obj: window.DOM },
+                { name: 'DemoData', obj: window.DemoData },
+                { name: 'dataProcessor', obj: window.dataProcessor },
+                { name: 'metricsCalculator', obj: window.metricsCalculator },
+                { name: 'chartRenderer', obj: window.chartRenderer },
+                { name: 'dashboard (instance)', obj: window.dashboard },
+                { name: 'audience (instance)', obj: window.audience },
+                { name: 'contentAI (instance)', obj: window.contentAI },
+                { name: 'competitors (instance)', obj: window.competitors },
+                { name: 'reports (instance)', obj: window.reports }
+            ];
+            
+            let allLoaded = true;
+            components.forEach(comp => {
+                if (comp.obj) {
+                    log('component-status', `✅ ${comp.name} loaded successfully`, 'success');
+                } else {
+                    log('component-status', `❌ ${comp.name} not found`, 'error');
+                    allLoaded = false;
+                }
+            });
+            
+            if (allLoaded) {
+                log('component-status', '🎉 All components loaded successfully!', 'success');
+            } else {
+                log('component-status', '⚠️ Some components failed to load', 'error');
+            }
+        }
+        
+        function testDemoData() {
+            clearLog('demo-data-status');
+            document.getElementById('demo-data-log').style.display = 'none';
+            
+            try {
+                if (!window.DemoData) {
+                    throw new Error('DemoData not available');
+                }
+                
+                log('demo-data-status', 'Generating demo data...', 'info');
+                testData = window.DemoData.generate();
+                
+                log('demo-data-status', `✅ Demo data generated successfully`, 'success');
+                log('demo-data-status', `📊 Connections: ${testData.connections?.length || 0}`, 'info');
+                log('demo-data-status', `📝 Posts: ${testData.posts?.length || 0}`, 'info');
+                log('demo-data-status', `👍 Reactions: ${testData.reactions?.length || 0}`, 'info');
+                log('demo-data-status', `💬 Messages: ${testData.messages?.length || 0}`, 'info');
+                
+                const logElement = document.getElementById('demo-data-log');
+                logElement.textContent = JSON.stringify(testData, null, 2);
+                logElement.style.display = 'block';
+                
+            } catch (error) {
+                log('demo-data-status', `❌ Demo data generation failed: ${error.message}`, 'error');
+            }
+        }
+        
+        function testDataProcessing() {
+            clearLog('processing-status');
+            document.getElementById('processing-log').style.display = 'none';
+            
+            if (!testData) {
+                log('processing-status', '⚠️ No test data available. Run demo data generation first.', 'error');
+                return;
+            }
+            
+            try {
+                if (!window.dataProcessor) {
+                    throw new Error('dataProcessor not available');
+                }
+                
+                log('processing-status', 'Processing data...', 'info');
+                const processedData = window.dataProcessor.process(testData);
+                
+                log('processing-status', '✅ Data processing completed successfully', 'success');
+                log('processing-status', `📊 Processed connections: ${processedData.connections?.analytics?.total || 0}`, 'info');
+                log('processing-status', `📝 Processed posts: ${processedData.posts?.analytics?.total || 0}`, 'info');
+                
+                const logElement = document.getElementById('processing-log');
+                logElement.textContent = JSON.stringify(processedData, null, 2);
+                logElement.style.display = 'block';
+                
+            } catch (error) {
+                log('processing-status', `❌ Data processing failed: ${error.message}`, 'error');
+                console.error('Processing error:', error);
+            }
+        }
+        
+        function testDashboardRendering() {
+            clearLog('dashboard-status');
+            
+            if (!testData) {
+                log('dashboard-status', '⚠️ No test data available. Run demo data generation first.', 'error');
+                return;
+            }
+            
+            try {
+                if (!window.dashboard) {
+                    throw new Error('Dashboard component not available');
+                }
+                
+                log('dashboard-status', 'Rendering dashboard...', 'info');
+                window.dashboard.render(testData);
+                
+                log('dashboard-status', '✅ Dashboard rendered successfully', 'success');
+                
+                // Check if content was actually added
+                const dashboardContent = document.getElementById('dashboard-content');
+                if (dashboardContent && dashboardContent.children.length > 0) {
+                    log('dashboard-status', `📊 Dashboard contains ${dashboardContent.children.length} sections`, 'success');
+                } else {
+                    log('dashboard-status', '⚠️ Dashboard appears empty', 'error');
+                }
+                
+            } catch (error) {
+                log('dashboard-status', `❌ Dashboard rendering failed: ${error.message}`, 'error');
+                console.error('Dashboard rendering error:', error);
+            }
+        }
+        
+        function testFullPipeline() {
+            clearLog('pipeline-status');
+            document.getElementById('pipeline-log').style.display = 'none';
+            
+            const logMessages = [];
+            
+            try {
+                // Step 1: Generate demo data
+                logMessages.push('Step 1: Generating demo data...');
+                testData = window.DemoData.generate();
+                logMessages.push(`✅ Demo data generated (${testData.connections?.length || 0} connections)`);
+                
+                // Step 2: Process data
+                logMessages.push('Step 2: Processing data...');
+                const processedData = window.dataProcessor.process(testData);
+                logMessages.push('✅ Data processed successfully');
+                
+                // Step 3: Calculate metrics
+                logMessages.push('Step 3: Calculating metrics...');
+                const metrics = window.metricsCalculator.calculateDashboardMetrics(processedData);
+                logMessages.push('✅ Metrics calculated successfully');
+                
+                // Step 4: Render dashboard
+                logMessages.push('Step 4: Rendering dashboard...');
+                window.dashboard.render(testData);
+                logMessages.push('✅ Dashboard rendered successfully');
+                
+                // Step 5: Verify content
+                const dashboardContent = document.getElementById('dashboard-content');
+                if (dashboardContent && dashboardContent.children.length > 0) {
+                    logMessages.push(`✅ Dashboard content verified (${dashboardContent.children.length} sections)`);
+                } else {
+                    logMessages.push('❌ Dashboard content verification failed');
+                }
+                
+                logMessages.forEach(msg => log('pipeline-status', msg, msg.includes('✅') ? 'success' : msg.includes('❌') ? 'error' : 'info'));
+                
+                const logElement = document.getElementById('pipeline-log');
+                logElement.textContent = logMessages.join('\n');
+                logElement.style.display = 'block';
+                
+                log('pipeline-status', '🎉 Full pipeline test completed successfully!', 'success');
+                
+            } catch (error) {
+                logMessages.push(`❌ Pipeline failed: ${error.message}`);
+                logMessages.forEach(msg => log('pipeline-status', msg, msg.includes('✅') ? 'success' : msg.includes('❌') ? 'error' : 'info'));
+                console.error('Pipeline error:', error);
+            }
+        }
+        
+        // Auto-run component loading test on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            setTimeout(testComponentLoading, 500);
+        });
+    </script>
+</body>
+</html>

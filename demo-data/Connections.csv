@@ -1,0 +1,124 @@
+First Name,Last Name,Email Address,Company,Position,Connected On
+Sarah,Johnson,sarah.johnson@microsoft.com,Microsoft,Senior Software Engineer,2022-03-15
+Michael,Chen,michael.chen@google.com,Google,Product Manager,2022-04-02
+Emily,Rodriguez,emily.rodriguez@apple.com,Apple,UX Designer,2022-04-18
+David,Kim,david.kim@amazon.com,Amazon,Data Scientist,2022-05-03
+Jessica,Thompson,jessica.thompson@meta.com,Meta,Engineering Manager,2022-05-20
+Ryan,Patel,ryan.patel@tesla.com,Tesla,Software Engineer,2022-06-08
+Amanda,Wilson,amanda.wilson@netflix.com,Netflix,Content Strategist,2022-06-25
+James,Garcia,james.garcia@adobe.com,Adobe,Creative Director,2022-07-12
+Lisa,Brown,lisa.brown@salesforce.com,Salesforce,Sales Manager,2022-07-28
+Kevin,Davis,kevin.davis@oracle.com,Oracle,Database Administrator,2022-08-15
+Michelle,Martinez,michelle.martinez@ibm.com,IBM,AI Research Scientist,2022-09-02
+Andrew,Lee,andrew.lee@intel.com,Intel,Hardware Engineer,2022-09-18
+Jennifer,Taylor,jennifer.taylor@nvidia.com,NVIDIA,ML Engineer,2022-10-05
+Christopher,Anderson,christopher.anderson@cisco.com,Cisco,Network Engineer,2022-10-22
+Ashley,Thomas,ashley.thomas@vmware.com,VMware,Cloud Architect,2022-11-08
+Matthew,Jackson,matthew.jackson@uber.com,Uber,Growth Manager,2022-11-25
+Nicole,White,nicole.white@airbnb.com,Airbnb,Product Designer,2022-12-12
+Daniel,Harris,daniel.harris@spotify.com,Spotify,Backend Engineer,2022-12-28
+Stephanie,Clark,stephanie.clark@zoom.com,Zoom,Customer Success Manager,2023-01-15
+Brandon,Lewis,brandon.lewis@slack.com,Slack,DevOps Engineer,2023-02-02
+Rachel,Robinson,rachel.robinson@dropbox.com,Dropbox,Security Engineer,2023-02-18
+Jonathan,Walker,jonathan.walker@twitter.com,Twitter,Data Analyst,2023-03-08
+Samantha,Hall,samantha.hall@linkedin.com,LinkedIn,Talent Acquisition,2023-03-25
+Tyler,Allen,tyler.allen@github.com,GitHub,Developer Relations,2023-04-12
+Megan,Young,megan.young@atlassian.com,Atlassian,Scrum Master,2023-04-28
+Jordan,Hernandez,jordan.hernandez@shopify.com,Shopify,E-commerce Specialist,2023-05-15
+Brittany,King,brittany.king@square.com,Square,Financial Analyst,2023-06-02
+Austin,Wright,austin.wright@paypal.com,PayPal,Payment Systems Engineer,2023-06-18
+Kayla,Lopez,kayla.lopez@stripe.com,Stripe,API Developer,2023-07-05
+Trevor,Hill,trevor.hill@twilio.com,Twilio,Solutions Engineer,2023-07-22
+Alexis,Scott,alexis.scott@mongodb.com,MongoDB,Database Consultant,2023-08-08
+Marcus,Green,marcus.green@redis.com,Redis,Performance Engineer,2023-08-25
+Vanessa,Adams,vanessa.adams@elastic.com,Elastic,Search Engineer,2023-09-12
+Nathan,Baker,nathan.baker@docker.com,Docker,Container Specialist,2023-09-28
+Courtney,Gonzalez,courtney.gonzalez@kubernetes.io,Kubernetes,Platform Engineer,2023-10-15
+Derek,Nelson,derek.nelson@hashicorp.com,HashiCorp,Infrastructure Engineer,2023-11-02
+Tiffany,Carter,tiffany.carter@datadog.com,Datadog,Monitoring Specialist,2023-11-18
+Sean,Mitchell,sean.mitchell@newrelic.com,New Relic,APM Engineer,2023-12-05
+Jasmine,Perez,jasmine.perez@splunk.com,Splunk,Log Analytics Expert,2023-12-22
+Cameron,Roberts,cameron.roberts@tableau.com,Tableau,Data Visualization Specialist,2024-01-08
+Danielle,Turner,danielle.turner@snowflake.com,Snowflake,Data Warehouse Engineer,2024-01-25
+Gregory,Phillips,gregory.phillips@databricks.com,Databricks,ML Platform Engineer,2024-02-12
+Kimberly,Campbell,kimberly.campbell@palantir.com,Palantir,Data Integration Specialist,2024-02-28
+Anthony,Parker,anthony.parker@confluent.io,Confluent,Streaming Data Engineer,2024-03-15
+Crystal,Evans,crystal.evans@apache.org,Apache Foundation,Open Source Contributor,2024-04-02
+Jeremy,Edwards,jeremy.edwards@mozilla.org,Mozilla,Browser Engineer,2024-04-18
+Melissa,Collins,melissa.collins@canonical.com,Canonical,Linux Systems Engineer,2024-05-05
+Adam,Stewart,adam.stewart@redhat.com,Red Hat,Container Platform Specialist,2024-05-22
+Heather,Sanchez,heather.sanchez@suse.com,SUSE,Enterprise Linux Consultant,2024-06-08
+Jason,Morris,jason.morris@oracle.com,Oracle,Cloud Solutions Architect,2024-06-25
+Lauren,Rogers,lauren.rogers@aws.amazon.com,Amazon Web Services,Cloud Engineer,2024-07-12
+Benjamin,Reed,benjamin.reed@azure.microsoft.com,Microsoft Azure,DevOps Specialist,2024-07-28
+Victoria,Murphy,victoria.murphy@deloitte.com,Deloitte,Management Consultant,2024-08-15
+Robert,Cooper,robert.cooper@mckinsey.com,McKinsey & Company,Senior Partner,2024-09-02
+Amanda,Rivera,amanda.rivera@bcg.com,Boston Consulting Group,Principal,2024-09-18
+Thomas,Bailey,thomas.bailey@bain.com,Bain & Company,Case Team Leader,2024-10-05
+Jennifer,Cox,jennifer.cox@accenture.com,Accenture,Technology Consultant,2024-10-22
+William,Ward,william.ward@pwc.com,PwC,Digital Transformation Lead,2024-11-08
+Elizabeth,Torres,elizabeth.torres@ey.com,Ernst & Young,Data Analytics Manager,2024-11-25
+Charles,Flores,charles.flores@kpmg.com,KPMG,Cybersecurity Consultant,2024-12-12
+Maria,Washington,maria.washington@jpmorgan.com,JPMorgan Chase,Investment Banking Analyst,2022-01-15
+Christopher,Butler,christopher.butler@goldmansachs.com,Goldman Sachs,Vice President,2022-02-02
+Sarah,Gray,sarah.gray@morganstanley.com,Morgan Stanley,Portfolio Manager,2022-02-18
+Matthew,James,matthew.james@bankofamerica.com,Bank of America,Risk Manager,2022-03-08
+Ashley,Watson,ashley.watson@wellsfargo.com,Wells Fargo,Commercial Banker,2022-03-25
+Joshua,Brooks,joshua.brooks@citi.com,Citigroup,Credit Analyst,2022-04-12
+Amanda,Kelly,amanda.kelly@hsbc.com,HSBC,Treasury Manager,2022-04-28
+Daniel,Sanders,daniel.sanders@barclays.com,Barclays,Quantitative Analyst,2022-05-15
+Michelle,Price,michelle.price@deutschebank.com,Deutsche Bank,Derivatives Trader,2022-06-02
+Ryan,Bennett,ryan.bennett@ubs.com,UBS,Wealth Manager,2022-06-18
+Nicole,Wood,nicole.wood@creditsuisse.com,Credit Suisse,Research Analyst,2022-07-05
+Brandon,Barnes,brandon.barnes@rbc.com,Royal Bank of Canada,Corporate Banking,2022-07-22
+Stephanie,Ross,stephanie.ross@td.com,TD Bank,Loan Officer,2022-08-08
+Kevin,Henderson,kevin.henderson@scotiabank.com,Scotiabank,Financial Advisor,2022-08-25
+Lisa,Coleman,lisa.coleman@bmo.com,Bank of Montreal,Investment Advisor,2022-09-12
+Andrew,Jenkins,andrew.jenkins@capitalone.com,Capital One,Data Scientist,2022-09-28
+Jessica,Perry,jessica.perry@americanexpress.com,American Express,Product Manager,2022-10-15
+Michael,Powell,michael.powell@discover.com,Discover Financial,Marketing Manager,2022-11-02
+Emily,Long,emily.long@synchrony.com,Synchrony Financial,Credit Risk Analyst,2022-11-18
+David,Hughes,david.hughes@ally.com,Ally Financial,Digital Banking Lead,2022-12-05
+Rachel,Flores,rachel.flores@schwab.com,Charles Schwab,Financial Consultant,2022-12-22
+Jonathan,Washington,jonathan.washington@fidelity.com,Fidelity Investments,Fund Manager,2023-01-08
+Samantha,Butler,samantha.butler@vanguard.com,Vanguard,Investment Analyst,2023-01-25
+Tyler,Gray,tyler.gray@blackrock.com,BlackRock,Portfolio Analyst,2023-02-12
+Megan,James,megan.james@statestreet.com,State Street,Operations Manager,2023-02-28
+Jordan,Watson,jordan.watson@northerntrust.com,Northern Trust,Trust Officer,2023-03-15
+Brittany,Brooks,brittany.brooks@pnc.com,PNC Bank,Branch Manager,2023-04-02
+Austin,Kelly,austin.kelly@usbank.com,U.S. Bank,Business Banker,2023-04-18
+Kayla,Sanders,kayla.sanders@regions.com,Regions Bank,Mortgage Specialist,2023-05-05
+Trevor,Price,trevor.price@suntrust.com,SunTrust Bank,Treasury Analyst,2023-05-22
+Alexis,Bennett,alexis.bennett@bb&t.com,BB&T,Commercial Lender,2023-06-08
+Marcus,Wood,marcus.wood@fifththird.com,Fifth Third Bank,Credit Manager,2023-06-25
+Vanessa,Barnes,vanessa.barnes@huntington.com,Huntington Bank,Relationship Manager,2023-07-12
+Nathan,Ross,nathan.ross@comerica.com,Comerica Bank,Cash Management,2023-07-28
+Courtney,Henderson,courtney.henderson@zions.com,Zions Bank,Private Banker,2023-08-15
+Derek,Coleman,derek.coleman@keybank.com,KeyBank,Investment Specialist,2023-09-02
+Tiffany,Jenkins,tiffany.jenkins@mandt.com,M&T Bank,Compliance Officer,2023-09-18
+Sean,Perry,sean.perry@synovus.com,Synovus Bank,Treasury Management,2023-10-05
+Jasmine,Powell,jasmine.powell@iberiabank.com,IBERIABANK,Business Development,2023-10-22
+Cameron,Long,cameron.long@firsthorizon.com,First Horizon Bank,Credit Analyst,2023-11-08
+Danielle,Hughes,danielle.hughes@umpquabank.com,Umpqua Bank,Community Banking,2023-11-25
+Gregory,Flores,gregory.flores@pacwest.com,PacWest Bank,Commercial Banking,2023-12-12
+Kimberly,Washington,kimberly.washington@eastwest.com,East West Bank,International Banking,2024-01-15
+Anthony,Butler,anthony.butler@firstrepublic.com,First Republic Bank,Private Banking,2024-02-02
+Crystal,Gray,crystal.gray@svb.com,Silicon Valley Bank,Technology Banking,2024-02-18
+Jeremy,James,jeremy.james@squareup.com,Square,Financial Services,2024-03-08
+Melissa,Watson,melissa.watson@robinhood.com,Robinhood,Product Manager,2024-03-25
+Adam,Brooks,adam.brooks@coinbase.com,Coinbase,Blockchain Engineer,2024-04-12
+Heather,Kelly,heather.kelly@kraken.com,Kraken,Cryptocurrency Analyst,2024-04-28
+Jason,Sanders,jason.sanders@gemini.com,Gemini,Compliance Manager,2024-05-15
+Lauren,Price,lauren.price@binance.com,Binance,Trading Operations,2024-06-02
+Benjamin,Bennett,benjamin.bennett@ftx.com,FTX,Risk Management,2024-06-18
+Victoria,Wood,victoria.wood@celsius.com,Celsius Network,DeFi Specialist,2024-07-05
+Robert,Barnes,robert.barnes@blockfi.com,BlockFi,Credit Products,2024-07-22
+Amanda,Ross,amanda.ross@nexo.com,Nexo,Institutional Sales,2024-08-08
+Thomas,Henderson,thomas.henderson@crypto.com,Crypto.com,Business Development,2024-08-25
+Jennifer,Coleman,jennifer.coleman@bitpay.com,BitPay,Payment Solutions,2024-09-12
+William,Jenkins,william.jenkins@chainalysis.com,Chainalysis,Blockchain Analytics,2024-09-28
+Elizabeth,Perry,elizabeth.perry@elliptic.com,Elliptic,Compliance Technology,2024-10-15
+Charles,Powell,charles.powell@ciphertrace.com,CipherTrace,AML Solutions,2024-11-02
+Maria,Long,maria.long@consensys.com,ConsenSys,Ethereum Developer,2024-11-18
+Christopher,Hughes,christopher.hughes@ripple.com,Ripple,Enterprise Solutions,2024-12-05
+Sarah,Flores,sarah.flores@stellar.org,Stellar Development Foundation,Protocol Engineer,2024-12-22

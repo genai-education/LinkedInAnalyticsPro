@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Competitors Styling Test - LinkedIn Analytics Pro</title>
+    <link rel="stylesheet" href="styles/main.css?v=1.3">
+    <link rel="stylesheet" href="styles/dashboard.css?v=1.3">
+    <link rel="stylesheet" href="styles/competitors.css?v=1.3">
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: #f8f9fa;
+        }
+        
+        .test-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        
+        .test-section {
+            margin-bottom: 40px;
+            padding: 20px;
+            border: 1px solid #e1e5e9;
+            border-radius: 8px;
+        }
+        
+        .test-result {
+            margin: 10px 0;
+            padding: 10px;
+            border-radius: 6px;
+            font-family: monospace;
+            font-size: 12px;
+        }
+        
+        .pass { background: #d1fae5; color: #065f46; }
+        .fail { background: #fee2e2; color: #991b1b; }
+        .info { background: #dbeafe; color: #1e40af; }
+        
+        .visual-test {
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 15px 0;
+            background: #f9fafb;
+        }
+        
+        .test-button {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        
+        .test-button:hover {
+            background: var(--primary-dark);
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>Competitors Tab Styling Test</h1>
+        <p>Testing the comprehensive UI/UX redesign for the Competitors tab</p>
+        
+        <div class="test-section">
+            <h2>1. CSS Loading Test</h2>
+            <p>Verifying that competitors.css is loaded correctly:</p>
+            <div id="css-test-results"></div>
+            <button class="test-button" onclick="testCSSLoading()">Test CSS Loading</button>
+        </div>
+        
+        <div class="test-section">
+            <h2>2. Header Section Test</h2>
+            <div class="visual-test">
+                <div class="competitors-header">
+                    <div class="competitors-title">
+                        <div>
+                            <h1>Competitor Analysis</h1>
+                            <p>Track and analyze your competitors' LinkedIn performance</p>
+                        </div>
+                    </div>
+                    <div class="competitors-controls">
+                        <div class="time-period-selector">
+                            <button class="chart-control active">30 Days</button>
+                            <button class="chart-control">90 Days</button>
+                            <button class="chart-control">1 Year</button>
+                        </div>
+                        <div class="last-updated">
+                            Last updated: Just now
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="header-test-results"></div>
+            <button class="test-button" onclick="testHeaderStyling()">Test Header Styling</button>
+        </div>
+        
+        <div class="test-section">
+            <h2>3. Competitor Intelligence Section</h2>
+            <div class="visual-test">
+                <div class="competitor-intelligence">
+                    <div class="intelligence-header">
+                        <svg class="intelligence-icon" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M16,6L18.29,8.29L13.41,13.17L9.41,9.17L2,16.59L3.41,18L9.41,12L13.41,16L19.71,9.71L22,12V6H16Z"/>
+                        </svg>
+                        <h2>Competitor Intelligence</h2>
+                    </div>
+                    <div class="intelligence-metrics">
+                        <div class="intelligence-metric">
+                            <span class="metric-value">3</span>
+                            <span class="metric-label">Tracked</span>
+                        </div>
+                        <div class="intelligence-metric">
+                            <span class="metric-value">12.2%</span>
+                            <span class="metric-label">Avg Engagement</span>
+                        </div>
+                        <div class="intelligence-metric">
+                            <span class="metric-value">#4</span>
+                            <span class="metric-label">Your Rank</span>
+                        </div>
+                        <div class="intelligence-metric">
+                            <span class="metric-value">21%</span>
+                            <span class="metric-label">Growth Rate</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="intelligence-test-results"></div>
+            <button class="test-button" onclick="testIntelligenceStyling()">Test Intelligence Section</button>
+        </div>
+        
+        <div class="test-section">
+            <h2>4. Performance Overview Section</h2>
+            <div class="visual-test">
+                <div class="performance-overview">
+                    <div class="performance-header">
+                        <h3>Performance Overview</h3>
+                        <div class="performance-controls">
+                            <select class="metric-selector">
+                                <option value="engagement">Engagement Rate</option>
+                                <option value="posts">Posts per Week</option>
+                                <option value="followers">Follower Growth</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="performance-metrics">
+                        <div class="performance-metric-card">
+                            <span class="metric-value">6.8%</span>
+                            <span class="metric-label">Your Rate</span>
+                            <span class="metric-change">+2.1% vs last month</span>
+                        </div>
+                        <div class="performance-metric-card">
+                            <span class="metric-value">8.5%</span>
+                            <span class="metric-label">Top Competitor</span>
+                            <span class="metric-change">Sarah Johnson</span>
+                        </div>
+                        <div class="performance-metric-card">
+                            <span class="metric-value">1.7%</span>
+                            <span class="metric-label">Industry Avg</span>
+                            <span class="metric-change">Based on 1000+ profiles</span>
+                        </div>
+                        <div class="performance-metric-card">
+                            <span class="metric-value">4th</span>
+                            <span class="metric-label">Your Position</span>
+                            <span class="metric-change">Out of tracked competitors</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="performance-test-results"></div>
+            <button class="test-button" onclick="testPerformanceStyling()">Test Performance Overview</button>
+        </div>
+        
+        <div class="test-section">
+            <h2>5. Tracked Competitors Section</h2>
+            <div class="visual-test">
+                <div class="tracked-competitors">
+                    <div class="tracked-header">
+                        <h3>Tracked Competitors</h3>
+                        <div class="tracked-controls">
+                            <button class="btn btn-primary">
+                                <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16">
+                                    <path d="M19,13H13V19H11V13H5V11H11V5H13V11H19V13Z"/>
+                                </svg>
+                                Add Competitor
+                            </button>
+                        </div>
+                    </div>
+                    <div class="competitors-grid">
+                        <div class="competitor-card">
+                            <div class="competitor-header">
+                                <div class="competitor-avatar">SJ</div>
+                                <div class="competitor-info">
+                                    <h4>Sarah Johnson</h4>
+                                    <p>Senior Software Engineer at Microsoft</p>
+                                </div>
+                            </div>
+                            <div class="competitor-metrics">
+                                <div class="competitor-metric">
+                                    <span class="value">2500</span>
+                                    <span class="label">Connections</span>
+                                </div>
+                                <div class="competitor-metric">
+                                    <span class="value">8.5%</span>
+                                    <span class="label">Engagement</span>
+                                </div>
+                                <div class="competitor-metric">
+                                    <span class="value">45</span>
+                                    <span class="label">Posts</span>
+                                </div>
+                                <div class="competitor-metric">
+                                    <span class="value">3200</span>
+                                    <span class="label">Followers</span>
+                                </div>
+                            </div>
+                            <div class="competitor-actions">
+                                <button class="btn btn-sm btn-outline">Analyze</button>
+                                <button class="btn btn-sm btn-secondary">Remove</button>
+                            </div>
+                        </div>
+                        <div class="competitor-card">
+                            <div class="competitor-header">
+                                <div class="competitor-avatar">MC</div>
+                                <div class="competitor-info">
+                                    <h4>Michael Chen</h4>
+                                    <p>Product Manager at Google</p>
+                                </div>
+                            </div>
+                            <div class="competitor-metrics">
+                                <div class="competitor-metric">
+                                    <span class="value">1800</span>
+                                    <span class="label">Connections</span>
+                                </div>
+                                <div class="competitor-metric">
+                                    <span class="value">12.3%</span>
+                                    <span class="label">Engagement</span>
+                                </div>
+                                <div class="competitor-metric">
+                                    <span class="value">32</span>
+                                    <span class="label">Posts</span>
+                                </div>
+                                <div class="competitor-metric">
+                                    <span class="value">2800</span>
+                                    <span class="label">Followers</span>
+                                </div>
+                            </div>
+                            <div class="competitor-actions">
+                                <button class="btn btn-sm btn-outline">Analyze</button>
+                                <button class="btn btn-sm btn-secondary">Remove</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="competitors-test-results"></div>
+            <button class="test-button" onclick="testCompetitorsStyling()">Test Competitors Section</button>
+        </div>
+        
+        <div class="test-section">
+            <h2>6. Analytics Tools Section</h2>
+            <div class="visual-test">
+                <div class="analytics-tools">
+                    <div class="analytics-header">
+                        <h3>Analytics & Tools</h3>
+                    </div>
+                    <div class="analytics-grid">
+                        <div class="analytics-panel">
+                            <h4>Market Benchmarks</h4>
+                            <p>Compare your performance against industry standards and market leaders.</p>
+                            <button class="btn btn-primary">View Benchmarks</button>
+                        </div>
+                        <div class="analytics-panel">
+                            <h4>Engagement Trends</h4>
+                            <p>Track engagement patterns and identify optimal posting strategies.</p>
+                            <button class="btn btn-primary">View Trends</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="analytics-test-results"></div>
+            <button class="test-button" onclick="testAnalyticsStyling()">Test Analytics Section</button>
+        </div>
+        
+        <div class="test-section">
+            <h2>7. Responsive Design Test</h2>
+            <div id="responsive-test-results"></div>
+            <button class="test-button" onclick="testResponsiveDesign()">Test Responsive Design</button>
+        </div>
+        
+        <div class="test-section">
+            <h2>8. Overall Styling Summary</h2>
+            <div id="styling-summary"></div>
+            <button class="test-button" onclick="generateStylingSummary()">Generate Summary</button>
+        </div>
+    </div>
+
+    <script>
+        function addTestResult(containerId, message, type = 'info') {
+            const container = document.getElementById(containerId);
+            const result = document.createElement('div');
+            result.className = `test-result ${type}`;
+            result.textContent = message;
+            container.appendChild(result);
+        }
+        
+        function testCSSLoading() {
+            addTestResult('css-test-results', 'Testing competitors.css loading...', 'info');
+            
+            // Test if competitors-specific classes exist
+            const competitorClasses = [
+                'competitors-header',
+                'competitor-intelligence',
+                'performance-overview',
+                'tracked-competitors',
+                'analytics-tools'
+            ];
+            
+            competitorClasses.forEach(className => {
+                const testEl = document.createElement('div');
+                testEl.className = className;
+                document.body.appendChild(testEl);
+                const styles = getComputedStyle(testEl);
+                document.body.removeChild(testEl);
+                
+                if (styles.display !== 'inline') {
+                    addTestResult('css-test-results', `✅ .${className} styles loaded`, 'pass');
+                } else {
+                    addTestResult('css-test-results', `❌ .${className} styles missing`, 'fail');
+                }
+            });
+        }
+        
+        function testHeaderStyling() {
+            addTestResult('header-test-results', 'Testing competitors header styling...', 'info');
+            
+            const header = document.querySelector('.competitors-header');
+            if (header) {
+                const styles = getComputedStyle(header);
+                
+                if (styles.display === 'flex') {
+                    addTestResult('header-test-results', '✅ Header uses flexbox layout', 'pass');
+                } else {
+                    addTestResult('header-test-results', '❌ Header flexbox layout missing', 'fail');
+                }
+                
+                const title = header.querySelector('h1');
+                if (title) {
+                    const titleStyles = getComputedStyle(title);
+                    if (parseFloat(titleStyles.fontSize) >= 24) {
+                        addTestResult('header-test-results', '✅ Title font size appropriate', 'pass');
+                    } else {
+                        addTestResult('header-test-results', '❌ Title font size too small', 'fail');
+                    }
+                }
+            }
+        }
+        
+        function testIntelligenceStyling() {
+            addTestResult('intelligence-test-results', 'Testing competitor intelligence styling...', 'info');
+            
+            const intelligence = document.querySelector('.competitor-intelligence');
+            if (intelligence) {
+                const styles = getComputedStyle(intelligence);
+                
+                if (styles.background.includes('linear-gradient') || styles.backgroundImage.includes('linear-gradient')) {
+                    addTestResult('intelligence-test-results', '✅ Intelligence section has gradient background', 'pass');
+                } else {
+                    addTestResult('intelligence-test-results', '❌ Intelligence section gradient missing', 'fail');
+                }
+                
+                const metrics = intelligence.querySelector('.intelligence-metrics');
+                if (metrics) {
+                    const metricsStyles = getComputedStyle(metrics);
+                    if (metricsStyles.display === 'grid') {
+                        addTestResult('intelligence-test-results', '✅ Intelligence metrics use CSS Grid', 'pass');
+                    } else {
+                        addTestResult('intelligence-test-results', '❌ Intelligence metrics grid layout missing', 'fail');
+                    }
+                }
+            }
+        }
+        
+        function testPerformanceStyling() {
+            addTestResult('performance-test-results', 'Testing performance overview styling...', 'info');
+            
+            const performance = document.querySelector('.performance-overview');
+            if (performance) {
+                const metrics = performance.querySelector('.performance-metrics');
+                if (metrics) {
+                    const styles = getComputedStyle(metrics);
+                    if (styles.display === 'grid') {
+                        addTestResult('performance-test-results', '✅ Performance metrics use CSS Grid', 'pass');
+                    } else {
+                        addTestResult('performance-test-results', '❌ Performance metrics grid layout missing', 'fail');
+                    }
+                }
+                
+                const cards = performance.querySelectorAll('.performance-metric-card');
+                if (cards.length > 0) {
+                    const cardStyles = getComputedStyle(cards[0]);
+                    if (cardStyles.backgroundColor !== 'rgba(0, 0, 0, 0)') {
+                        addTestResult('performance-test-results', '✅ Performance cards have background', 'pass');
+                    } else {
+                        addTestResult('performance-test-results', '❌ Performance cards missing background', 'fail');
+                    }
+                }
+            }
+        }
+        
+        function testCompetitorsStyling() {
+            addTestResult('competitors-test-results', 'Testing competitors section styling...', 'info');
+            
+            const competitors = document.querySelector('.tracked-competitors');
+            if (competitors) {
+                const grid = competitors.querySelector('.competitors-grid');
+                if (grid) {
+                    const styles = getComputedStyle(grid);
+                    if (styles.display === 'grid') {
+                        addTestResult('competitors-test-results', '✅ Competitors grid layout working', 'pass');
+                    } else {
+                        addTestResult('competitors-test-results', '❌ Competitors grid layout missing', 'fail');
+                    }
+                }
+                
+                const cards = competitors.querySelectorAll('.competitor-card');
+                if (cards.length > 0) {
+                    const cardStyles = getComputedStyle(cards[0]);
+                    if (cardStyles.backgroundColor !== 'rgba(0, 0, 0, 0)') {
+                        addTestResult('competitors-test-results', '✅ Competitor cards have background', 'pass');
+                    } else {
+                        addTestResult('competitors-test-results', '❌ Competitor cards missing background', 'fail');
+                    }
+                }
+            }
+        }
+        
+        function testAnalyticsStyling() {
+            addTestResult('analytics-test-results', 'Testing analytics tools styling...', 'info');
+            
+            const analytics = document.querySelector('.analytics-tools');
+            if (analytics) {
+                const grid = analytics.querySelector('.analytics-grid');
+                if (grid) {
+                    const styles = getComputedStyle(grid);
+                    if (styles.display === 'grid') {
+                        addTestResult('analytics-test-results', '✅ Analytics grid layout working', 'pass');
+                    } else {
+                        addTestResult('analytics-test-results', '❌ Analytics grid layout missing', 'fail');
+                    }
+                }
+                
+                const panels = analytics.querySelectorAll('.analytics-panel');
+                if (panels.length > 0) {
+                    const panelStyles = getComputedStyle(panels[0]);
+                    if (panelStyles.backgroundColor !== 'rgba(0, 0, 0, 0)') {
+                        addTestResult('analytics-test-results', '✅ Analytics panels have background', 'pass');
+                    } else {
+                        addTestResult('analytics-test-results', '❌ Analytics panels missing background', 'fail');
+                    }
+                }
+            }
+        }
+        
+        function testResponsiveDesign() {
+            addTestResult('responsive-test-results', 'Testing responsive design...', 'info');
+            
+            // Test CSS media queries
+            const mediaQueries = [
+                '(max-width: 768px)',
+                '(max-width: 480px)'
+            ];
+            
+            mediaQueries.forEach(query => {
+                if (window.matchMedia(query).matches) {
+                    addTestResult('responsive-test-results', `✅ Media query ${query} active`, 'pass');
+                } else {
+                    addTestResult('responsive-test-results', `ℹ️ Media query ${query} not active (current screen size)`, 'info');
+                }
+            });
+        }
+        
+        function generateStylingSummary() {
+            const summary = document.getElementById('styling-summary');
+            summary.innerHTML = '';
+            
+            addTestResult('styling-summary', 'Competitors Tab Styling Analysis Complete', 'info');
+            
+            // Count test results
+            const allResults = document.querySelectorAll('.test-result');
+            const passCount = document.querySelectorAll('.test-result.pass').length;
+            const failCount = document.querySelectorAll('.test-result.fail').length;
+            const infoCount = document.querySelectorAll('.test-result.info').length;
+            
+            if (failCount === 0) {
+                addTestResult('styling-summary', `✅ All styling tests passed! (${passCount} passed, ${infoCount} info)`, 'pass');
+                addTestResult('styling-summary', '🎉 Competitors tab styling is working correctly', 'pass');
+            } else {
+                addTestResult('styling-summary', `⚠️ Some styling issues found: ${failCount} failed, ${passCount} passed, ${infoCount} info`, 'fail');
+                addTestResult('styling-summary', '🔧 Review failed tests and fix CSS issues', 'fail');
+            }
+        }
+        
+        // Run initial tests
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(() => {
+                testCSSLoading();
+                testHeaderStyling();
+                testIntelligenceStyling();
+                testPerformanceStyling();
+                testCompetitorsStyling();
+                testAnalyticsStyling();
+                testResponsiveDesign();
+                
+                setTimeout(generateStylingSummary, 1000);
+            }, 500);
+        });
+    </script>
+</body>
+</html>

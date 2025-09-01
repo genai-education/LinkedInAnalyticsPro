@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LinkedIn Analytics Pro - Test</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: #f8f9fa;
+        }
+        .test-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .test-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .test-header h1 {
+            color: #0077B5;
+            margin-bottom: 10px;
+        }
+        .test-section {
+            margin-bottom: 30px;
+            padding: 20px;
+            border: 1px solid #e1e5e9;
+            border-radius: 8px;
+        }
+        .test-section h3 {
+            color: #333;
+            margin-top: 0;
+        }
+        .test-button {
+            background: #0077B5;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            margin: 5px;
+        }
+        .test-button:hover {
+            background: #005885;
+        }
+        .test-result {
+            margin-top: 15px;
+            padding: 10px;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 12px;
+        }
+        .success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+        .file-list {
+            margin-top: 10px;
+        }
+        .file-item {
+            padding: 8px;
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 4px;
+            margin: 5px 0;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <div class="test-header">
+            <h1>LinkedIn Analytics Pro</h1>
+            <p>Application Test Suite</p>
+        </div>
+
+        <div class="test-section">
+            <h3>1. Core Dependencies Test</h3>
+            <p>Testing if all required JavaScript modules are loaded correctly.</p>
+            <button class="test-button" onclick="testDependencies()">Test Dependencies</button>
+            <div id="dependencies-result" class="test-result" style="display: none;"></div>
+        </div>
+
+        <div class="test-section">
+            <h3>2. Demo Data Generation Test</h3>
+            <p>Testing the demo data generator functionality.</p>
+            <button class="test-button" onclick="testDemoData()">Generate Demo Data</button>
+            <div id="demo-data-result" class="test-result" style="display: none;"></div>
+        </div>
+
+        <div class="test-section">
+            <h3>3. CSV Parser Test</h3>
+            <p>Testing CSV parsing with sample data.</p>
+            <button class="test-button" onclick="testCSVParser()">Test CSV Parser</button>
+            <div id="csv-parser-result" class="test-result" style="display: none;"></div>
+        </div>
+
+        <div class="test-section">
+            <h3>4. Data Processing Test</h3>
+            <p>Testing data processing and analytics calculation.</p>
+            <button class="test-button" onclick="testDataProcessing()">Test Data Processing</button>
+            <div id="data-processing-result" class="test-result" style="display: none;"></div>
+        </div>
+
+        <div class="test-section">
+            <h3>5. Storage Test</h3>
+            <p>Testing local storage functionality.</p>
+            <button class="test-button" onclick="testStorage()">Test Storage</button>
+            <div id="storage-result" class="test-result" style="display: none;"></div>
+        </div>
+
+        <div class="test-section">
+            <h3>6. Launch Full Application</h3>
+            <p>Open the complete LinkedIn Analytics Pro application.</p>
+            <button class="test-button" onclick="launchApp()">Launch Application</button>
+        </div>
+    </div>
+
+    <!-- Load all dependencies -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.min.js"></script>
+    <script src="js/utils/constants.js"></script>
+    <script src="js/utils/helpers.js"></script>
+    <script src="js/utils/storage.js"></script>
+    <script src="js/data/csvParser.js"></script>
+    <script src="js/data/dataProcessor.js"></script>
+    <script src="js/data/demoData.js"></script>
+    <script src="js/analytics/metricsCalculator.js"></script>
+    <script src="js/analytics/chartRenderer.js"></script>
+
+    <script>
+        function showResult(elementId, message, type = 'info') {
+            const element = document.getElementById(elementId);
+            element.style.display = 'block';
+            element.className = `test-result ${type}`;
+            element.innerHTML = message;
+        }
+
+        function testDependencies() {
+            const results = [];
+            const dependencies = [
+                { name: 'Chart.js', check: () => typeof Chart !== 'undefined' },
+                { name: 'APP_CONFIG', check: () => typeof APP_CONFIG !== 'undefined' },
+                { name: 'DOM utilities', check: () => typeof DOM !== 'undefined' },
+                { name: 'Storage Manager', check: () => typeof Storage !== 'undefined' },
+                { name: 'CSV Parser', check: () => typeof csvParser !== 'undefined' },
+                { name: 'Data Processor', check: () => typeof dataProcessor !== 'undefined' },
+                { name: 'Demo Data Generator', check: () => typeof DemoData !== 'undefined' },
+                { name: 'Metrics Calculator', check: () => typeof metricsCalculator !== 'undefined' },
+                { name: 'Chart Renderer', check: () => typeof chartRenderer !== 'undefined' }
+            ];
+
+            let allPassed = true;
+            dependencies.forEach(dep => {
+                try {
+                    const passed = dep.check();
+                    results.push(`✓ ${dep.name}: ${passed ? 'LOADED' : 'MISSING'}`);
+                    if (!passed) allPassed = false;
+                } catch (error) {
+                    results.push(`✗ ${dep.name}: ERROR - ${error.message}`);
+                    allPassed = false;
+                }
+            });
+
+            const type = allPassed ? 'success' : 'error';
+            const summary = allPassed ? 'All dependencies loaded successfully!' : 'Some dependencies are missing!';
+            showResult('dependencies-result', `${summary}\n\n${results.join('\n')}`, type);
+        }
+
+        function testDemoData() {
+            try {
+                const demoData = DemoData.generate();
+                const results = [
+                    `✓ Demo data generated successfully`,
+                    `✓ Connections: ${demoData.connections.length} records`,
+                    `✓ Posts: ${demoData.posts.length} records`,
+                    `✓ Reactions: ${demoData.reactions.length} records`,
+                    `✓ Messages: ${demoData.messages.length} records`,
+                    `✓ Profile: ${demoData.profile ? 'Generated' : 'Missing'}`,
+                    `✓ Generated at: ${demoData.generatedAt}`
+                ];
+                showResult('demo-data-result', results.join('\n'), 'success');
+            } catch (error) {
+                showResult('demo-data-result', `✗ Demo data generation failed: ${error.message}`, 'error');
+            }
+        }
+
+        function testCSVParser() {
+            try {
+                // Test with sample CSV data
+                const sampleCSV = `First Name,Last Name,Company
+John,Doe,Microsoft
+Jane,Smith,Google`;
+                
+                const lines = sampleCSV.split('\n');
+                const headers = csvParser.parseLine(lines[0]);
+                const row1 = csvParser.parseLine(lines[1]);
+                const row2 = csvParser.parseLine(lines[2]);
+
+                const results = [
+                    `✓ CSV parsing test completed`,
+                    `✓ Headers parsed: ${headers.join(', ')}`,
+                    `✓ Row 1: ${row1.join(', ')}`,
+                    `✓ Row 2: ${row2.join(', ')}`,
+                    `✓ Parser methods available: ${Object.getOwnPropertyNames(csvParser).length} methods`
+                ];
+                showResult('csv-parser-result', results.join('\n'), 'success');
+            } catch (error) {
+                showResult('csv-parser-result', `✗ CSV parser test failed: ${error.message}`, 'error');
+            }
+        }
+
+        function testDataProcessing() {
+            try {
+                const demoData = DemoData.generate();
+                const processedData = dataProcessor.process(demoData);
+                const metrics = metricsCalculator.calculateDashboardMetrics(processedData);
+
+                const results = [
+                    `✓ Data processing completed successfully`,
+                    `✓ Processed connections: ${processedData.connections.processed.length}`,
+                    `✓ Processed posts: ${processedData.posts.processed.length}`,
+                    `✓ Analytics generated: ${Object.keys(processedData.analytics).length} categories`,
+                    `✓ Dashboard metrics: ${Object.keys(metrics).length} metric groups`,
+                    `✓ Network diversity: ${metrics.network?.networkDiversity?.industries || 0} industries`
+                ];
+                showResult('data-processing-result', results.join('\n'), 'success');
+            } catch (error) {
+                showResult('data-processing-result', `✗ Data processing test failed: ${error.message}`, 'error');
+            }
+        }
+
+        function testStorage() {
+            try {
+                const testKey = 'linkedin_analytics_test';
+                const testData = { test: true, timestamp: Date.now() };
+
+                // Test storage operations
+                const setResult = Storage.setItem(testKey, testData);
+                const getData = Storage.getItem(testKey);
+                const removeResult = Storage.removeItem(testKey);
+                const usage = Storage.getUsage();
+
+                const results = [
+                    `✓ Storage availability: ${Storage.isAvailable ? 'Available' : 'Not available'}`,
+                    `✓ Set item: ${setResult ? 'Success' : 'Failed'}`,
+                    `✓ Get item: ${getData && getData.test ? 'Success' : 'Failed'}`,
+                    `✓ Remove item: ${removeResult ? 'Success' : 'Failed'}`,
+                    `✓ Storage usage: ${(usage.percentage).toFixed(1)}% (${usage.used} bytes used)`
+                ];
+                showResult('storage-result', results.join('\n'), 'success');
+            } catch (error) {
+                showResult('storage-result', `✗ Storage test failed: ${error.message}`, 'error');
+            }
+        }
+
+        function launchApp() {
+            window.open('index.html', '_blank');
+        }
+
+        // Auto-run dependency test on page load
+        window.addEventListener('load', () => {
+            setTimeout(testDependencies, 500);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LinkedIn Analytics Pro - Comprehensive Test</title>
+    
+    <!-- External Dependencies -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.js"></script>
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/dashboard.css">
+    <link rel="stylesheet" href="styles/components.css">
+    <link rel="stylesheet" href="styles/responsive.css">
+    
+    <style>
+        .test-panel {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            width: 400px;
+            max-height: 80vh;
+            background: white;
+            border: 2px solid var(--primary-color);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-xl);
+            z-index: 10000;
+            overflow-y: auto;
+            font-family: var(--font-family-base);
+        }
+        .test-header {
+            background: var(--primary-color);
+            color: white;
+            padding: var(--spacing-md);
+            font-weight: var(--font-weight-bold);
+        }
+        .test-content {
+            padding: var(--spacing-md);
+        }
+        .test-item {
+            padding: var(--spacing-sm);
+            margin: var(--spacing-xs) 0;
+            border-radius: var(--radius-sm);
+            font-size: var(--font-size-sm);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .test-pass {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .test-fail {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .test-pending {
+            background: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeaa7;
+        }
+        .test-actions {
+            margin-top: var(--spacing-md);
+            display: flex;
+            gap: var(--spacing-sm);
+            flex-wrap: wrap;
+        }
+        .test-btn {
+            padding: var(--spacing-xs) var(--spacing-sm);
+            border: 1px solid var(--primary-color);
+            background: var(--primary-color);
+            color: white;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            font-size: var(--font-size-sm);
+        }
+        .test-btn:hover {
+            background: var(--primary-dark);
+        }
+        .test-btn.secondary {
+            background: white;
+            color: var(--primary-color);
+        }
+        .test-btn.secondary:hover {
+            background: var(--gray-50);
+        }
+    </style>
+</head>
+<body>
+    <!-- Test Panel -->
+    <div id="test-panel" class="test-panel">
+        <div class="test-header">
+            LinkedIn Analytics Pro - System Test
+        </div>
+        <div class="test-content">
+            <div id="test-results"></div>
+            <div class="test-actions">
+                <button id="run-tests" class="test-btn">Run Tests</button>
+                <button id="load-demo" class="test-btn">Load Demo</button>
+                <button id="test-tabs" class="test-btn">Test Tabs</button>
+                <button id="close-panel" class="test-btn secondary">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Application -->
+    <div class="app" id="app">
+        <!-- Loading Screen -->
+        <div id="loading-screen" class="loading-screen">
+            <div class="loading-spinner"></div>
+            <p>Loading LinkedIn Analytics Pro...</p>
+        </div>
+
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <svg class="logo-icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                    </svg>
+                    <span class="logo-text">LinkedIn Analytics Pro</span>
+                </div>
+                
+                <div class="header-actions">
+                    <button id="refresh-data" class="btn btn-secondary">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/>
+                        </svg>
+                        Refresh
+                    </button>
+                    <button id="export-data" class="btn btn-primary">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M14,2H6A2,2 0 0,0 4,4V20A2,2 0 0,0 6,22H18A2,2 0 0,0 20,20V8L14,2M18,20H6V4H13V9H18V20Z"/>
+                        </svg>
+                        Export
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="navigation">
+            <div class="nav-content">
+                <button class="nav-item active" data-tab="dashboard">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M13,3V9H21V3M13,21H21V11H13M3,21H11V15H3M3,13H11V3H3V13Z"/>
+                    </svg>
+                    Dashboard
+                </button>
+                <button class="nav-item" data-tab="competitors">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M16,6L18.29,8.29L13.41,13.17L9.41,9.17L2,16.59L3.41,18L9.41,12L13.41,16L19.71,9.71L22,12V6H16Z"/>
+                    </svg>
+                    Competitors
+                </button>
+                <button class="nav-item" data-tab="audience">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M16 4C18.2 4 20 5.8 20 8S18.2 12 16 12 12 10.2 12 8 13.8 4 16 4M16 14C20.4 14 24 15.8 24 18V20H8V18C8 15.8 11.6 14 16 14M8.5 4C10.4 4 12 5.6 12 7.5S10.4 11 8.5 11 5 9.4 5 7.5 6.6 4 8.5 4M8.5 13C11.5 13 14 14.2 14 15.7V17H3V15.7C3 14.2 5.5 13 8.5 13Z"/>
+                    </svg>
+                    Audience
+                </button>
+                <button class="nav-item" data-tab="contentAI">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M14,2H6A2,2 0 0,0 4,4V20A2,2 0 0,0 6,22H18A2,2 0 0,0 20,20V8L14,2M18,20H6V4H13V9H18V20Z"/>
+                    </svg>
+                    Content AI
+                </button>
+                <button class="nav-item" data-tab="reports">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M19,3H5C3.9,3 3,3.9 3,5V19C3,20.1 3.9,21 5,21H19C20.1,21 21,20.1 21,19V5C21,3.9 20.1,3 19,3M19,19H5V5H19V19Z"/>
+                    </svg>
+                    Reports
+                </button>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main id="main-content" class="main-content">
+            <!-- Content will be loaded here -->
+        </main>
+
+        <!-- Welcome Screen -->
+        <div id="welcome-screen" class="welcome-screen">
+            <div class="welcome-content">
+                <div class="welcome-header">
+                    <svg class="welcome-icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                    </svg>
+                    <h1>Welcome to LinkedIn Analytics Pro</h1>
+                    <p>Transform your LinkedIn presence with AI-powered insights and analytics</p>
+                </div>
+                
+                <div class="welcome-actions">
+                    <button id="load-demo-data" class="btn btn-primary btn-lg">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12,2A10,10 0 0,1 22,12A10,10 0 0,1 12,22A10,10 0 0,1 2,12A10,10 0 0,1 12,2M12,4A8,8 0 0,0 4,12A8,8 0 0,0 12,20A8,8 0 0,0 20,12A8,8 0 0,0 12,4M11,16.5L6.5,12L7.91,10.59L11,13.67L16.59,8.09L18,9.5L11,16.5Z"/>
+                        </svg>
+                        Load Demo Data
+                    </button>
+                    <button id="upload-data" class="btn btn-secondary btn-lg">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M14,2H6A2,2 0 0,0 4,4V20A2,2 0 0,0 6,22H18A2,2 0 0,0 20,20V8L14,2M18,20H6V4H13V9H18V20Z"/>
+                        </svg>
+                        Upload Your Data
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Modules -->
+    <script src="js/utils/constants.js"></script>
+    <script src="js/utils/helpers.js"></script>
+    <script src="js/utils/storage.js"></script>
+    <script src="js/data/csvParser.js"></script>
+    <script src="js/data/dataProcessor.js"></script>
+    <script src="js/data/demoData.js"></script>
+    <script src="js/analytics/metricsCalculator.js"></script>
+    <script src="js/analytics/chartRenderer.js"></script>
+    <script src="js/ai/contentAnalyzer.js"></script>
+    <script src="js/ai/recommendationEngine.js"></script>
+    <script src="js/components/dashboard.js"></script>
+    <script src="js/components/competitors.js"></script>
+    <script src="js/components/audience.js"></script>
+    <script src="js/components/contentAI.js"></script>
+    <script src="js/components/reports.js"></script>
+    <script src="js/components/tutorial.js"></script>
+    <script src="js/app.js"></script>
+
+    <script>
+        // Test system
+        function createTestItem(name, status, details = '') {
+            const item = document.createElement('div');
+            item.className = `test-item test-${status}`;
+            
+            const nameSpan = document.createElement('span');
+            nameSpan.textContent = name;
+            
+            const statusSpan = document.createElement('span');
+            statusSpan.textContent = status === 'pass' ? '✅' : status === 'fail' ? '❌' : '⏳';
+            
+            item.appendChild(nameSpan);
+            item.appendChild(statusSpan);
+            
+            if (details) {
+                item.title = details;
+            }
+            
+            return item;
+        }
+
+        function runSystemTests() {
+            const container = document.getElementById('test-results');
+            container.innerHTML = '<h4>Running System Tests...</h4>';
+
+            const tests = [
+                {
+                    name: 'Chart.js UMD Build',
+                    test: () => typeof Chart !== 'undefined' && Chart.version,
+                    details: () => Chart.version ? `Version: ${Chart.version}` : 'Not available'
+                },
+                {
+                    name: 'ChartRenderer Available',
+                    test: () => typeof chartRenderer !== 'undefined',
+                    details: () => typeof chartRenderer !== 'undefined' ? 'Available' : 'Not loaded'
+                },
+                {
+                    name: 'ChartRenderer Ready',
+                    test: () => chartRenderer && chartRenderer.isReady && chartRenderer.isReady(),
+                    details: () => chartRenderer && chartRenderer.isReady ? `Ready: ${chartRenderer.isReady()}` : 'Not ready'
+                },
+                {
+                    name: 'Dashboard Component',
+                    test: () => typeof dashboard !== 'undefined' && dashboard.render,
+                    details: () => typeof dashboard !== 'undefined' ? 'Available' : 'Not loaded'
+                },
+                {
+                    name: 'Competitors Component',
+                    test: () => typeof competitors !== 'undefined' && competitors.render,
+                    details: () => typeof competitors !== 'undefined' ? 'Available' : 'Not loaded'
+                },
+                {
+                    name: 'Audience Component',
+                    test: () => typeof audience !== 'undefined' && audience.render,
+                    details: () => typeof audience !== 'undefined' ? 'Available' : 'Not loaded'
+                },
+                {
+                    name: 'Content AI Component',
+                    test: () => typeof contentAI !== 'undefined' && contentAI.render,
+                    details: () => typeof contentAI !== 'undefined' ? 'Available' : 'Not loaded'
+                },
+                {
+                    name: 'Reports Component',
+                    test: () => typeof reports !== 'undefined' && reports.render,
+                    details: () => typeof reports !== 'undefined' ? 'Available' : 'Not loaded'
+                },
+                {
+                    name: 'Demo Data Generator',
+                    test: () => typeof DemoData !== 'undefined' && DemoData.generate,
+                    details: () => typeof DemoData !== 'undefined' ? 'Available' : 'Not loaded'
+                },
+                {
+                    name: 'App Instance',
+                    test: () => typeof app !== 'undefined' && app.loadDemoData,
+                    details: () => typeof app !== 'undefined' ? 'Available' : 'Not loaded'
+                }
+            ];
+
+            tests.forEach(test => {
+                try {
+                    const passed = test.test();
+                    const details = test.details ? test.details() : '';
+                    container.appendChild(createTestItem(test.name, passed ? 'pass' : 'fail', details));
+                } catch (error) {
+                    container.appendChild(createTestItem(test.name, 'fail', error.message));
+                }
+            });
+        }
+
+        function testTabSwitching() {
+            const container = document.getElementById('test-results');
+            container.innerHTML = '<h4>Testing Tab Switching...</h4>';
+            
+            const tabs = ['dashboard', 'competitors', 'audience', 'contentAI', 'reports'];
+            let currentIndex = 0;
+            
+            function testNextTab() {
+                if (currentIndex >= tabs.length) {
+                    container.appendChild(createTestItem('Tab Switching Complete', 'pass', 'All tabs tested'));
+                    return;
+                }
+                
+                const tabName = tabs[currentIndex];
+                container.appendChild(createTestItem(`Testing ${tabName} tab`, 'pending'));
+                
+                try {
+                    if (app && app.showTab) {
+                        app.showTab(tabName);
+                        setTimeout(() => {
+                            container.lastChild.className = 'test-item test-pass';
+                            container.lastChild.lastChild.textContent = '✅';
+                            currentIndex++;
+                            setTimeout(testNextTab, 500);
+                        }, 1000);
+                    } else {
+                        container.lastChild.className = 'test-item test-fail';
+                        container.lastChild.lastChild.textContent = '❌';
+                        currentIndex++;
+                        setTimeout(testNextTab, 500);
+                    }
+                } catch (error) {
+                    container.lastChild.className = 'test-item test-fail';
+                    container.lastChild.lastChild.textContent = '❌';
+                    container.lastChild.title = error.message;
+                    currentIndex++;
+                    setTimeout(testNextTab, 500);
+                }
+            }
+            
+            testNextTab();
+        }
+
+        // Event handlers
+        document.getElementById('run-tests').addEventListener('click', runSystemTests);
+        document.getElementById('test-tabs').addEventListener('click', testTabSwitching);
+        document.getElementById('close-panel').addEventListener('click', () => {
+            document.getElementById('test-panel').style.display = 'none';
+        });
+        document.getElementById('load-demo').addEventListener('click', () => {
+            if (app && app.loadDemoData) {
+                app.loadDemoData();
+            }
+        });
+
+        // Run initial tests when page loads
+        window.addEventListener('load', () => {
+            setTimeout(runSystemTests, 1000);
+        });
+    </script>
+</body>
+</html>

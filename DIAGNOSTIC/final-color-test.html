@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Final Color Test - LinkedIn Analytics Pro</title>
+    <link rel="stylesheet" href="styles/main.css?v=1.1">
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: #f8f9fa;
+        }
+        
+        .test-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        
+        .color-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .color-box {
+            height: 80px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 500;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+            font-size: 12px;
+            text-align: center;
+        }
+        
+        .nav-simulation {
+            display: flex;
+            gap: 5px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+        
+        .nav-sim-item {
+            padding: 8px 16px;
+            border: none;
+            background: #f1f3f4;
+            color: #5f6368;
+            font-size: 14px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        
+        .nav-sim-item.active {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        .nav-sim-item[data-tab="competitors"].active {
+            background: var(--competitors-primary) !important;
+        }
+        
+        .nav-sim-item[data-tab="audience"].active {
+            background: var(--audience-primary) !important;
+        }
+        
+        .nav-sim-item[data-tab="content"].active {
+            background: var(--content-ai-primary) !important;
+        }
+        
+        .nav-sim-item[data-tab="reports"].active {
+            background: var(--reports-primary) !important;
+        }
+        
+        .result {
+            margin: 10px 0;
+            padding: 10px;
+            border-radius: 6px;
+            font-family: monospace;
+            font-size: 12px;
+        }
+        
+        .pass { background: #d1fae5; color: #065f46; }
+        .fail { background: #fee2e2; color: #991b1b; }
+        .info { background: #dbeafe; color: #1e40af; }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>Final Color Implementation Test</h1>
+        
+        <h2>1. CSS Variable Values</h2>
+        <div class="color-grid">
+            <div class="color-box" style="background: var(--competitors-primary);">
+                Competitors<br>#0A66C2
+            </div>
+            <div class="color-box" style="background: var(--audience-primary);">
+                Audience<br>#1E40AF
+            </div>
+            <div class="color-box" style="background: var(--content-ai-primary);">
+                Content AI<br>#7C3AED
+            </div>
+            <div class="color-box" style="background: var(--reports-primary);">
+                Reports<br>#059669
+            </div>
+        </div>
+        
+        <h2>2. Navigation Tab Simulation</h2>
+        <div class="nav-simulation">
+            <button class="nav-sim-item active" data-tab="dashboard">Dashboard</button>
+            <button class="nav-sim-item" data-tab="competitors">Competitors</button>
+            <button class="nav-sim-item" data-tab="audience">Audience</button>
+            <button class="nav-sim-item" data-tab="content">Content AI</button>
+            <button class="nav-sim-item" data-tab="reports">Reports</button>
+        </div>
+        
+        <h2>3. Test Results</h2>
+        <div id="test-results"></div>
+        
+        <h2>4. Manual Verification</h2>
+        <p>Click each tab above and verify the colors match the color boxes. Expected colors:</p>
+        <ul>
+            <li><strong>Dashboard:</strong> LinkedIn Blue (#0A66C2)</li>
+            <li><strong>Competitors:</strong> LinkedIn Blue (#0A66C2)</li>
+            <li><strong>Audience:</strong> Blue (#1E40AF)</li>
+            <li><strong>Content AI:</strong> Purple (#7C3AED)</li>
+            <li><strong>Reports:</strong> Green (#059669)</li>
+        </ul>
+    </div>
+
+    <script>
+        function runTests() {
+            const results = [];
+            
+            // Test 1: Variable Resolution
+            const testDiv = document.createElement('div');
+            document.body.appendChild(testDiv);
+            
+            const variables = {
+                '--competitors-primary': '#0A66C2',
+                '--audience-primary': '#1E40AF',
+                '--content-ai-primary': '#7C3AED',
+                '--reports-primary': '#059669'
+            };
+            
+            Object.entries(variables).forEach(([variable, expected]) => {
+                testDiv.style.backgroundColor = `var(${variable})`;
+                const computed = getComputedStyle(testDiv).backgroundColor;
+                
+                // Convert hex to RGB for comparison
+                const hexToRgb = (hex) => {
+                    const r = parseInt(hex.slice(1, 3), 16);
+                    const g = parseInt(hex.slice(3, 5), 16);
+                    const b = parseInt(hex.slice(5, 7), 16);
+                    return `rgb(${r}, ${g}, ${b})`;
+                };
+                
+                const expectedRgb = hexToRgb(expected);
+                
+                if (computed === expectedRgb) {
+                    results.push(`<div class="result pass">✓ ${variable}: ${computed} (CORRECT)</div>`);
+                } else {
+                    results.push(`<div class="result fail">✗ ${variable}: ${computed} (Expected: ${expectedRgb})</div>`);
+                }
+            });
+            
+            document.body.removeChild(testDiv);
+            
+            // Test 2: Navigation Functionality
+            const navItems = document.querySelectorAll('.nav-sim-item');
+            navItems.forEach(item => {
+                item.addEventListener('click', () => {
+                    navItems.forEach(nav => nav.classList.remove('active'));
+                    item.classList.add('active');
+                    
+                    const computed = getComputedStyle(item).backgroundColor;
+                    const tab = item.dataset.tab;
+                    
+                    results.push(`<div class="result info">Active tab: ${tab} → Background: ${computed}</div>`);
+                    document.getElementById('test-results').innerHTML = results.join('');
+                });
+            });
+            
+            // Test 3: CSS Rule Inspection
+            try {
+                let foundRules = 0;
+                Array.from(document.styleSheets).forEach(sheet => {
+                    try {
+                        Array.from(sheet.cssRules || []).forEach(rule => {
+                            if (rule.selectorText && 
+                                rule.selectorText.includes('[data-tab=') && 
+                                rule.selectorText.includes('.active')) {
+                                foundRules++;
+                            }
+                        });
+                    } catch (e) {
+                        // Cross-origin or other access issues
+                    }
+                });
+                
+                if (foundRules > 0) {
+                    results.push(`<div class="result pass">✓ Found ${foundRules} tab-specific CSS rules</div>`);
+                } else {
+                    results.push(`<div class="result fail">✗ No tab-specific CSS rules found</div>`);
+                }
+            } catch (e) {
+                results.push(`<div class="result fail">✗ CSS inspection failed: ${e.message}</div>`);
+            }
+            
+            document.getElementById('test-results').innerHTML = results.join('');
+        }
+        
+        document.addEventListener('DOMContentLoaded', runTests);
+    </script>
+</body>
+</html>

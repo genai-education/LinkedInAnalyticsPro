@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Styling Test - LinkedIn Analytics Pro</title>
+    <link rel="stylesheet" href="styles/main.css?v=1.3">
+    <link rel="stylesheet" href="styles/dashboard.css?v=1.3">
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: #f8f9fa;
+        }
+        
+        .test-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        
+        .test-section {
+            margin-bottom: 40px;
+            padding: 20px;
+            border: 1px solid #e1e5e9;
+            border-radius: 8px;
+        }
+        
+        .test-result {
+            margin: 10px 0;
+            padding: 10px;
+            border-radius: 6px;
+            font-family: monospace;
+            font-size: 12px;
+        }
+        
+        .pass { background: #d1fae5; color: #065f46; }
+        .fail { background: #fee2e2; color: #991b1b; }
+        .info { background: #dbeafe; color: #1e40af; }
+        
+        .visual-test {
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 15px 0;
+            background: #f9fafb;
+        }
+        
+        .test-button {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        
+        .test-button:hover {
+            background: var(--primary-dark);
+        }
+        
+        .dashboard-preview {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>Dashboard Styling Diagnostic Test</h1>
+        <p>Testing all dashboard component styles and visual presentation</p>
+        
+        <div class="test-section">
+            <h2>1. CSS Loading Test</h2>
+            <p>Verifying that all required CSS files are loaded correctly:</p>
+            <div id="css-test-results"></div>
+            <button class="test-button" onclick="testCSSLoading()">Test CSS Loading</button>
+        </div>
+        
+        <div class="test-section">
+            <h2>2. Dashboard Header Styling</h2>
+            <div class="visual-test">
+                <div class="dashboard-header">
+                    <div class="dashboard-title">
+                        <h1>Analytics Dashboard</h1>
+                        <p>Your LinkedIn performance insights and metrics</p>
+                    </div>
+                    <div class="dashboard-controls">
+                        <div class="time-period-selector">
+                            <button class="chart-control active">30 Days</button>
+                            <button class="chart-control">90 Days</button>
+                            <button class="chart-control">1 Year</button>
+                        </div>
+                        <div class="last-updated">
+                            Last updated: Just now
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="header-test-results"></div>
+            <button class="test-button" onclick="testHeaderStyling()">Test Header Styling</button>
+        </div>
+        
+        <div class="test-section">
+            <h2>3. Metric Cards Styling</h2>
+            <div class="visual-test">
+                <div class="metrics-row">
+                    <div class="metric-card">
+                        <div class="metric-header">
+                            <h3 class="metric-title">Total Connections</h3>
+                            <div class="metric-icon">👥</div>
+                        </div>
+                        <div class="metric-value">1,247</div>
+                        <div class="metric-change positive">
+                            ↗️ <span>+12%</span>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-header">
+                            <h3 class="metric-title">Posts Created</h3>
+                            <div class="metric-icon">📝</div>
+                        </div>
+                        <div class="metric-value">23</div>
+                        <div class="metric-change neutral">
+                            → <span>0%</span>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-header">
+                            <h3 class="metric-title">Engagement Rate</h3>
+                            <div class="metric-icon">❤️</div>
+                        </div>
+                        <div class="metric-value">8.4%</div>
+                        <div class="metric-change positive">
+                            ↗️ <span>+5%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="metrics-test-results"></div>
+            <button class="test-button" onclick="testMetricsStyling()">Test Metrics Styling</button>
+        </div>
+        
+        <div class="test-section">
+            <h2>4. Charts Section Styling</h2>
+            <div class="visual-test">
+                <div class="charts-section">
+                    <div class="chart-container full-width">
+                        <div class="chart-header">
+                            <h3 class="chart-title">Performance Trends</h3>
+                            <div class="chart-controls">
+                                <button class="chart-control active">Line</button>
+                                <button class="chart-control">Bar</button>
+                            </div>
+                        </div>
+                        <div class="chart-canvas">
+                            <div class="chart-placeholder">
+                                <svg viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M3,3V21H21V19H5V3H3M9,17H7V10H9V17M13,17H11V7H13V17M17,17H15V13H17V17Z"/>
+                                </svg>
+                                <div>
+                                    <h4>Performance Trends</h4>
+                                    <p>Chart visualization will appear here when data is loaded</p>
+                                    <small>Chart.js library required for full functionality</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="charts-test-results"></div>
+            <button class="test-button" onclick="testChartsStyling()">Test Charts Styling</button>
+        </div>
+        
+        <div class="test-section">
+            <h2>5. Insights Panel Styling</h2>
+            <div class="visual-test">
+                <div class="insights-section">
+                    <div class="insights-header">
+                        <h3>AI-Powered Insights & Recommendations</h3>
+                        <div class="insights-controls">
+                            <button class="btn btn-sm">🔄 Refresh</button>
+                            <button class="btn btn-sm btn-secondary">📥 Export</button>
+                        </div>
+                    </div>
+                    <div class="insights-grid">
+                        <div class="insight-panel">
+                            <div class="panel-header">
+                                <h4>Performance Overview</h4>
+                                <div class="panel-icon">📈</div>
+                            </div>
+                            <div class="panel-content">
+                                <div class="insight-metric">
+                                    <span class="metric-label">Overall Score</span>
+                                    <span class="metric-value excellent">85/100</span>
+                                </div>
+                                <div class="insight-list">
+                                    <div class="insight-item positive">
+                                        <div class="insight-icon">✅</div>
+                                        <div class="insight-text">Your engagement rate is excellent</div>
+                                    </div>
+                                    <div class="insight-item warning">
+                                        <div class="insight-icon">⚠️</div>
+                                        <div class="insight-text">Consider posting more frequently</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="insights-test-results"></div>
+            <button class="test-button" onclick="testInsightsStyling()">Test Insights Styling</button>
+        </div>
+        
+        <div class="test-section">
+            <h2>6. Responsive Design Test</h2>
+            <div id="responsive-test-results"></div>
+            <div class="test-controls">
+                <button class="test-button" onclick="testResponsiveDesign()">Test Responsive Design</button>
+                <button class="test-button" onclick="testMobileView()">Test Mobile View</button>
+                <button class="test-button" onclick="testTabletView()">Test Tablet View</button>
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <h2>7. Interactive Elements Test</h2>
+            <div id="interactive-test-results"></div>
+            <button class="test-button" onclick="testInteractiveElements()">Test Interactive Elements</button>
+        </div>
+        
+        <div class="test-section">
+            <h2>8. New Layout Structure Test</h2>
+            <div class="visual-test">
+                <!-- Top Row: Performance Overview, Top Content, Network Insights -->
+                <div class="insights-top-row">
+                    <div class="insight-panel performance-insights">
+                        <div class="panel-header">
+                            <h4>Performance Overview</h4>
+                            <div class="panel-icon">📈</div>
+                        </div>
+                        <div class="panel-content">
+                            <div class="insight-metric">
+                                <span class="metric-label">Overall Score</span>
+                                <span class="metric-value excellent">73/100</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="insight-panel top-content">
+                        <div class="panel-header">
+                            <h4>Top Performing Content</h4>
+                            <div class="panel-icon">🏆</div>
+                        </div>
+                        <div class="panel-content">
+                            <p>No content available</p>
+                        </div>
+                    </div>
+                    <div class="insight-panel network-insights">
+                        <div class="panel-header">
+                            <h4>Network Insights</h4>
+                            <div class="panel-icon">🌐</div>
+                        </div>
+                        <div class="panel-content">
+                            <div class="network-stats">
+                                <div class="stat-item">
+                                    <span class="stat-value">0</span>
+                                    <span class="stat-label">Connections</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-value">+0%</span>
+                                    <span class="stat-label">Growth</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-value">0</span>
+                                    <span class="stat-label">Invitations</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Middle Row: Engagement, Growth, Recommendations -->
+                <div class="insights-middle-row">
+                    <div class="insight-panel engagement-insights">
+                        <div class="panel-header">
+                            <h4>Engagement Insights</h4>
+                            <div class="panel-icon">❤️</div>
+                        </div>
+                        <div class="panel-content">
+                            <div class="engagement-stats">
+                                <div class="stat-item">
+                                    <span class="stat-value">0</span>
+                                    <span class="stat-label">Likes</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-value">0.0%</span>
+                                    <span class="stat-label">Engagement Rate</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="insight-panel growth-insights">
+                        <div class="panel-header">
+                            <h4>Growth Analysis</h4>
+                            <div class="panel-icon">📊</div>
+                        </div>
+                        <div class="panel-content">
+                            <div class="growth-stats">
+                                <div class="stat-item">
+                                    <span class="stat-value">7%</span>
+                                    <span class="stat-label">Network Growth</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-value">100%</span>
+                                    <span class="stat-label">Content Growth</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="recommendations-panel">
+                        <div class="panel-header">
+                            <h4>AI Recommendations</h4>
+                            <div class="panel-icon">🤖</div>
+                        </div>
+                        <div class="panel-content">
+                            <div class="recommendation-item">
+                                <div class="recommendation-text">Improve Content Engagement</div>
+                                <div class="recommendation-priority high">High</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="layout-test-results"></div>
+            <button class="test-button" onclick="testNewLayout()">Test New Layout</button>
+        </div>
+
+        <div class="test-section">
+            <h2>9. Overall Styling Summary</h2>
+            <div id="styling-summary"></div>
+            <button class="test-button" onclick="generateStylingSummary()">Generate Summary</button>
+        </div>
+    </div>
+
+    <script>
+        function addTestResult(containerId, message, type = 'info') {
+            const container = document.getElementById(containerId);
+            const result = document.createElement('div');
+            result.className = `test-result ${type}`;
+            result.textContent = message;
+            container.appendChild(result);
+        }
+        
+        function testCSSLoading() {
+            addTestResult('css-test-results', 'Testing CSS file loading...', 'info');
+            
+            // Test if CSS variables are loaded
+            const testElement = document.createElement('div');
+            testElement.style.color = 'var(--primary-color)';
+            document.body.appendChild(testElement);
+            const computedColor = getComputedStyle(testElement).color;
+            document.body.removeChild(testElement);
+            
+            if (computedColor && computedColor !== 'var(--primary-color)') {
+                addTestResult('css-test-results', '✅ CSS variables loaded successfully', 'pass');
+            } else {
+                addTestResult('css-test-results', '❌ CSS variables not loaded', 'fail');
+            }
+            
+            // Test if dashboard-specific classes exist
+            const dashboardStyles = [
+                'dashboard-header',
+                'metrics-row',
+                'metric-card',
+                'chart-container',
+                'insights-section'
+            ];
+            
+            dashboardStyles.forEach(className => {
+                const testEl = document.createElement('div');
+                testEl.className = className;
+                document.body.appendChild(testEl);
+                const styles = getComputedStyle(testEl);
+                document.body.removeChild(testEl);
+                
+                if (styles.display !== 'inline') {
+                    addTestResult('css-test-results', `✅ .${className} styles loaded`, 'pass');
+                } else {
+                    addTestResult('css-test-results', `❌ .${className} styles missing`, 'fail');
+                }
+            });
+        }
+        
+        function testHeaderStyling() {
+            addTestResult('header-test-results', 'Testing dashboard header styling...', 'info');
+            
+            const header = document.querySelector('.dashboard-header');
+            if (header) {
+                const styles = getComputedStyle(header);
+                
+                if (styles.display === 'flex') {
+                    addTestResult('header-test-results', '✅ Header uses flexbox layout', 'pass');
+                } else {
+                    addTestResult('header-test-results', '❌ Header flexbox layout missing', 'fail');
+                }
+                
+                if (styles.justifyContent === 'space-between') {
+                    addTestResult('header-test-results', '✅ Header spacing correct', 'pass');
+                } else {
+                    addTestResult('header-test-results', '❌ Header spacing incorrect', 'fail');
+                }
+                
+                const title = header.querySelector('h1');
+                if (title) {
+                    const titleStyles = getComputedStyle(title);
+                    if (parseFloat(titleStyles.fontSize) >= 24) {
+                        addTestResult('header-test-results', '✅ Title font size appropriate', 'pass');
+                    } else {
+                        addTestResult('header-test-results', '❌ Title font size too small', 'fail');
+                    }
+                }
+            }
+        }
+        
+        function testMetricsStyling() {
+            addTestResult('metrics-test-results', 'Testing metric cards styling...', 'info');
+            
+            const metricsRow = document.querySelector('.metrics-row');
+            if (metricsRow) {
+                const styles = getComputedStyle(metricsRow);
+                
+                if (styles.display === 'grid') {
+                    addTestResult('metrics-test-results', '✅ Metrics row uses CSS Grid', 'pass');
+                } else {
+                    addTestResult('metrics-test-results', '❌ Metrics row grid layout missing', 'fail');
+                }
+            }
+            
+            const metricCards = document.querySelectorAll('.metric-card');
+            if (metricCards.length > 0) {
+                const cardStyles = getComputedStyle(metricCards[0]);
+                
+                if (cardStyles.backgroundColor !== 'rgba(0, 0, 0, 0)') {
+                    addTestResult('metrics-test-results', '✅ Metric cards have background', 'pass');
+                } else {
+                    addTestResult('metrics-test-results', '❌ Metric cards missing background', 'fail');
+                }
+                
+                if (cardStyles.borderRadius !== '0px') {
+                    addTestResult('metrics-test-results', '✅ Metric cards have border radius', 'pass');
+                } else {
+                    addTestResult('metrics-test-results', '❌ Metric cards missing border radius', 'fail');
+                }
+            }
+        }
+        
+        function testChartsStyling() {
+            addTestResult('charts-test-results', 'Testing charts section styling...', 'info');
+            
+            const chartContainer = document.querySelector('.chart-container');
+            if (chartContainer) {
+                const styles = getComputedStyle(chartContainer);
+                
+                if (styles.backgroundColor !== 'rgba(0, 0, 0, 0)') {
+                    addTestResult('charts-test-results', '✅ Chart container has background', 'pass');
+                } else {
+                    addTestResult('charts-test-results', '❌ Chart container missing background', 'fail');
+                }
+            }
+            
+            const chartPlaceholder = document.querySelector('.chart-placeholder');
+            if (chartPlaceholder) {
+                const styles = getComputedStyle(chartPlaceholder);
+                
+                if (styles.display === 'flex') {
+                    addTestResult('charts-test-results', '✅ Chart placeholder properly styled', 'pass');
+                } else {
+                    addTestResult('charts-test-results', '❌ Chart placeholder styling issues', 'fail');
+                }
+            }
+        }
+        
+        function testInsightsStyling() {
+            addTestResult('insights-test-results', 'Testing insights panel styling...', 'info');
+            
+            const insightsGrid = document.querySelector('.insights-grid');
+            if (insightsGrid) {
+                const styles = getComputedStyle(insightsGrid);
+                
+                if (styles.display === 'grid') {
+                    addTestResult('insights-test-results', '✅ Insights grid layout working', 'pass');
+                } else {
+                    addTestResult('insights-test-results', '❌ Insights grid layout missing', 'fail');
+                }
+            }
+            
+            const insightPanel = document.querySelector('.insight-panel');
+            if (insightPanel) {
+                const styles = getComputedStyle(insightPanel);
+                
+                if (styles.backgroundColor !== 'rgba(0, 0, 0, 0)') {
+                    addTestResult('insights-test-results', '✅ Insight panels have background', 'pass');
+                } else {
+                    addTestResult('insights-test-results', '❌ Insight panels missing background', 'fail');
+                }
+            }
+        }
+        
+        function testResponsiveDesign() {
+            addTestResult('responsive-test-results', 'Testing responsive design...', 'info');
+            
+            // Test CSS media queries
+            const mediaQueries = [
+                '(max-width: 768px)',
+                '(max-width: 480px)'
+            ];
+            
+            mediaQueries.forEach(query => {
+                if (window.matchMedia(query).matches) {
+                    addTestResult('responsive-test-results', `✅ Media query ${query} active`, 'pass');
+                } else {
+                    addTestResult('responsive-test-results', `ℹ️ Media query ${query} not active (current screen size)`, 'info');
+                }
+            });
+        }
+        
+        function testMobileView() {
+            addTestResult('responsive-test-results', 'Testing mobile view (simulate 375px width)...', 'info');
+            // This would require actual viewport manipulation in a real test
+            addTestResult('responsive-test-results', 'ℹ️ Mobile view test requires viewport manipulation', 'info');
+        }
+        
+        function testTabletView() {
+            addTestResult('responsive-test-results', 'Testing tablet view (simulate 768px width)...', 'info');
+            // This would require actual viewport manipulation in a real test
+            addTestResult('responsive-test-results', 'ℹ️ Tablet view test requires viewport manipulation', 'info');
+        }
+        
+        function testInteractiveElements() {
+            addTestResult('interactive-test-results', 'Testing interactive elements...', 'info');
+
+            const buttons = document.querySelectorAll('.chart-control, .btn');
+            if (buttons.length > 0) {
+                addTestResult('interactive-test-results', `✅ Found ${buttons.length} interactive buttons`, 'pass');
+
+                // Test hover states
+                buttons.forEach((btn, index) => {
+                    if (btn.matches(':hover')) {
+                        addTestResult('interactive-test-results', `✅ Button ${index + 1} has hover state`, 'pass');
+                    }
+                });
+            } else {
+                addTestResult('interactive-test-results', '❌ No interactive buttons found', 'fail');
+            }
+        }
+
+        function testNewLayout() {
+            addTestResult('layout-test-results', 'Testing new dashboard layout structure...', 'info');
+
+            // Test top row
+            const topRow = document.querySelector('.insights-top-row');
+            if (topRow) {
+                const styles = getComputedStyle(topRow);
+                if (styles.display === 'grid') {
+                    addTestResult('layout-test-results', '✅ Top insights row uses CSS Grid', 'pass');
+                } else {
+                    addTestResult('layout-test-results', '❌ Top insights row grid layout missing', 'fail');
+                }
+
+                const topPanels = topRow.querySelectorAll('.insight-panel, .recommendations-panel');
+                if (topPanels.length === 3) {
+                    addTestResult('layout-test-results', '✅ Top row has 3 panels as expected', 'pass');
+                } else {
+                    addTestResult('layout-test-results', `❌ Top row has ${topPanels.length} panels, expected 3`, 'fail');
+                }
+            } else {
+                addTestResult('layout-test-results', '❌ Top insights row not found', 'fail');
+            }
+
+            // Test middle row
+            const middleRow = document.querySelector('.insights-middle-row');
+            if (middleRow) {
+                const styles = getComputedStyle(middleRow);
+                if (styles.display === 'grid') {
+                    addTestResult('layout-test-results', '✅ Middle insights row uses CSS Grid', 'pass');
+                } else {
+                    addTestResult('layout-test-results', '❌ Middle insights row grid layout missing', 'fail');
+                }
+
+                const middlePanels = middleRow.querySelectorAll('.insight-panel, .recommendations-panel');
+                if (middlePanels.length === 3) {
+                    addTestResult('layout-test-results', '✅ Middle row has 3 panels as expected', 'pass');
+                } else {
+                    addTestResult('layout-test-results', `❌ Middle row has ${middlePanels.length} panels, expected 3`, 'fail');
+                }
+            } else {
+                addTestResult('layout-test-results', '❌ Middle insights row not found', 'fail');
+            }
+
+            // Test AI insights section
+            const aiSection = document.querySelector('.ai-insights-section');
+            if (aiSection) {
+                addTestResult('layout-test-results', '✅ AI insights section found', 'pass');
+
+                const header = aiSection.querySelector('.ai-insights-header');
+                if (header) {
+                    addTestResult('layout-test-results', '✅ AI insights header found', 'pass');
+                } else {
+                    addTestResult('layout-test-results', '❌ AI insights header missing', 'fail');
+                }
+            } else {
+                addTestResult('layout-test-results', 'ℹ️ AI insights section not found (expected in main app)', 'info');
+            }
+        }
+        
+        function generateStylingSummary() {
+            const summary = document.getElementById('styling-summary');
+            summary.innerHTML = '';
+            
+            addTestResult('styling-summary', 'Dashboard Styling Analysis Complete', 'info');
+            
+            // Count test results
+            const allResults = document.querySelectorAll('.test-result');
+            const passCount = document.querySelectorAll('.test-result.pass').length;
+            const failCount = document.querySelectorAll('.test-result.fail').length;
+            const infoCount = document.querySelectorAll('.test-result.info').length;
+            
+            if (failCount === 0) {
+                addTestResult('styling-summary', `✅ All styling tests passed! (${passCount} passed, ${infoCount} info)`, 'pass');
+                addTestResult('styling-summary', '🎉 Dashboard styling is working correctly', 'pass');
+            } else {
+                addTestResult('styling-summary', `⚠️ Some styling issues found: ${failCount} failed, ${passCount} passed, ${infoCount} info`, 'fail');
+                addTestResult('styling-summary', '🔧 Review failed tests and fix CSS issues', 'fail');
+            }
+        }
+        
+        // Run initial tests
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(() => {
+                testCSSLoading();
+                testHeaderStyling();
+                testMetricsStyling();
+                testChartsStyling();
+                testInsightsStyling();
+                testNewLayout();
+                testResponsiveDesign();
+                testInteractiveElements();
+
+                setTimeout(generateStylingSummary, 1000);
+            }, 500);
+        });
+    </script>
+</body>
+</html>
